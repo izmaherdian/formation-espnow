@@ -1,0 +1,66 @@
+trajectories:
+  straight:    {length: 8.0}        # m [tesis]
+  square:      {side: 4.0}          # m [asumsi]
+  sudden_stop: {stop_at: 4.0}       # m [asumsi] leader berhenti seketika, memancing jarak dekat
+
+# Kanal nominal. Skenario di bawah hanya menulis hal yang diubah.
+nominal:
+  latency_ms: 18.7           # [tesis] rata-rata; rentang 10-24
+  jitter_ms: 1.9             # std [iieta, 3 robot, nilai terbesar]
+  loss: 0.019                # [iieta, 3 robot, PDR terendah 98.1%]
+  burst_mean_packets: 1      # 1 = paket hilang acak
+  outage_s: 0.0
+  wind_speed: 0.0            # m/s, angin konstan
+  gust: false                # gust JKSU: 2-4 m/s, siklus 10 s, aktif 4 s
+  gps_std: 0.0               # m per sumbu, simpangan GPS antar-drone; 0 = posisi sempurna
+  predict: false             # prediksi posisi leader
+
+gust_model: {base: 2.0, amplitude: 2.0, freq_hz: 0.25, period: 10.0, active: 4.0}   # [jksu]
+
+seeds: 20                    # [putusan] seed sama dipakai semua kontroler
+first_seed: 0                # seed uji 0-19; seed tala mulai 1000 (scripts/tune.py)
+
+scenarios:
+  ideal:
+    set: {latency_ms: 0.0, jitter_ms: 0.0, loss: 0.0}
+    trajectories: [straight, square, sudden_stop]
+    deterministic: true      # cukup 1 seed
+  nominal:
+    trajectories: [straight, square, sudden_stop]
+  latency:
+    sweep: {latency_ms: [0, 50, 100, 200, 300, 500, 1000]}
+    trajectories: [straight, sudden_stop]
+  loss_random:
+    seeds: 60                # hasil antar-ulangan lebih bervariasi pada paket hilang 80-90%
+    sweep: {loss: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 0.9]}
+    trajectories: [straight, sudden_stop]
+  loss_burst:                # rata-rata 5 paket = 100 ms [asumsi]
+    set: {burst_mean_packets: 5}
+    sweep: {loss: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8]}
+    trajectories: [straight, sudden_stop]
+  outage:
+    sweep: {outage_s: [1.0, 3.0]}
+    trajectories: [straight, sudden_stop]
+  wind:
+    sweep: {wind_speed: [1.0, 2.0, 4.0, 6.0, 8.0]}
+    trajectories: [straight, square]
+  gust:
+    set: {gust: true}
+    trajectories: [straight, square]
+  gps:                       # 1.27 = CEP 1.5 m per sumbu [ublox], kasus terburuk tanpa galat bersama
+    sweep: {gps_std: [0.25, 0.5, 1.27]}
+    trajectories: [straight]
+  combined:                  # [asumsi] komunikasi buruk + gust
+    set: {latency_ms: 100.0, loss: 0.3, burst_mean_packets: 5, gust: true}
+    trajectories: [straight, square, sudden_stop]
+  combined_gps:              # dipisah karena galat GPS sama besarnya untuk semua kontroler
+    set: {latency_ms: 100.0, loss: 0.3, burst_mean_packets: 5, gust: true, gps_std: 0.25}
+    trajectories: [straight, square, sudden_stop]
+  predict_latency:
+    set: {predict: true}
+    sweep: {latency_ms: [0, 50, 100, 200, 300, 500, 1000]}
+    trajectories: [straight, sudden_stop]
+  predict_outage:
+    set: {predict: true}
+    sweep: {outage_s: [1.0, 3.0]}
+    trajectories: [straight, sudden_stop]

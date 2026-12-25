@@ -1,0 +1,75 @@
+\section{Dinamika drone}
+\begin{frame}{Drone bergerak maju dengan cara miring}
+\begin{columns}[c,onlytextwidth]
+\column{0.31\textwidth}\centering
+\resizebox{0.95\linewidth}{!}{\begin{tikzpicture}[scale=1.0]
+  \draw[muted,dashed](0,-1.5)--(0,2.6);
+  \begin{scope}[rotate=-18]
+    \draw[line width=2pt,ink](-1.4,0)--(1.4,0);
+    \foreach \x in {-1.4,1.4}{\draw[ink,line width=1pt](\x,0)--(\x,0.22); \draw[ink,line width=1.6pt](\x-0.42,0.24)--(\x+0.42,0.24);}
+    \draw[->,cP,line width=1.4pt](0,0)--(0,2.2) node[lab,right=1mm,text=ink]{gaya dorong $F$};
+    \coordinate (top) at (0,1.6);
+  \end{scope}
+  \coordinate (o) at (0,0); \coordinate (up) at (0,1.6);
+  \pic[draw=ink,angle radius=13mm,"$\theta$",angle eccentricity=1.18]{angle=top--o--up};
+  \draw[->,ink,line width=1.2pt](0,0)--(0,-1.5) node[lab,right]{$mg$};
+  \draw[->,bad,line width=1.2pt](0,0)--(-1.35,0) node[lab,below,text=ink,pos=0.8]{gaya angin};
+  \draw[->,ink,line width=0.8pt](1.75,0.9)--(2.45,0.9) node[lab,above,pos=0.4]{percepatan};
+\end{tikzpicture}}
+\column{0.68\textwidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l>{$}l<{$}>{\raggedright\arraybackslash}p{20mm}@{}}
+\toprule
+Gerak & \text{Persamaan} & Yang nonlinear\\
+\midrule
+Posisi & m\,\dt{\mathbf v}=m g\,\mathbf e_3-F\,R(\mathbf q)\,\mathbf e_3+C_d|\mathbf v_r|\odot\mathbf v_r & arah dorong, kuadrat angin\\
+Sikap & \dt{\mathbf q}=\tfrac12\,\mathbf q\otimes[0,\ \boldsymbol\omega] & perkalian rotasi\\
+Putaran badan & J\,\dt{\boldsymbol\omega}=\boldsymbol\tau-\boldsymbol\omega\times J\boldsymbol\omega-\boldsymbol\tau_{\text{giro}} & $\boldsymbol\omega\times J\boldsymbol\omega$\\
+Tiap motor & \tau_m^2\,\ddot w+2\tau_m\,\dt w+w=w_{\text{cmd}} & dorong $\propto w^2$\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\src{$\mathbf v_r=\mathbf v_w-\mathbf v$: kecepatan angin relatif terhadap drone. $m=\SI{1.2}{kg}$, $C_d=\num{0.1}$, $\tau_m=\SI{15}{ms}$. Kerangka utara--timur--bawah. Model dari \cite{herdian2026}, diturunkan dari \cite{bobzwik}.}
+\end{frame}
+
+\begin{frame}{Mengapa kontroler linear cukup untuk dinamika nonlinear}
+\begin{columns}[c,onlytextwidth]
+\column{0.48\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.9cm,height=5.4cm,xmin=0,xmax=50,ymin=0,ymax=12,xlabel={kemiringan $\theta$ (derajat)},ylabel={percepatan (\si{m/s^2})},domain=0:50,samples=60,legend pos=north west]
+  \fill[accent!12](axis cs:0,0) rectangle (axis cs:\tiltNominal,12);
+  \addplot[ink,line width=1.3pt]{9.81*tan(x)}; \addlegendentry{sebenarnya: $g\tan\theta$}
+  \addplot[cP,line width=1.1pt,dashed]{9.81*x*pi/180}; \addlegendentry{linear: $g\,\theta$}
+  \draw[muted,line width=0.4pt](axis cs:\tiltNominal,1.1)--(axis cs:21,1.1) node[lab,right,align=left,text=ink]{kemiringan\\tanpa angin};
+\end{axis}
+\end{tikzpicture}
+\column{0.5\textwidth}\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{23mm}>{\raggedright}p{18.5mm}>{\raggedright\arraybackslash}p{20.5mm}@{}}
+\toprule
+ & Tanpa angin & Angin 8 m/s\\
+\midrule
+Kemiringan maksimum & \ang{\tiltNominal} & \ang{\tiltWind}\\\addlinespace
+Selisih $\tan\theta$ dan $\theta$ & \tanNominal\% & \tanWind\%\\\addlinespace
+Anggapan linear & sangat baik & kasar\\\addlinespace
+Merancang gain & model linear & model linear\\\addlinespace
+Menguji gain & nonlinear penuh & nonlinear penuh\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\src{Kemiringan terbesar dari semua kontroler, ESP-NOW normal.}
+\end{frame}
+
+\begin{frame}{Respons kecepatan: bentuknya sama untuk semua besar perintah}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.6cm,height=4.2cm,xmin=0,xmax=3,ymin=0,ymax=1.35,xlabel={waktu (s)},ylabel={kecepatan / perintah},legend style={at={(1.03,0.5)},anchor=west}]
+  \addplot[cLQR,line width=2.6pt,opacity=0.55] table[x=t,y=v01,col sep=comma]{data/step.csv}; \addlegendentry{nonlinear, 0,1 m/s}
+  \addplot[cP,line width=1.5pt] table[x=t,y=v03,col sep=comma]{data/step.csv}; \addlegendentry{nonlinear, 0,3 m/s}
+  \addplot[cPID,line width=1.1pt,dashed] table[x=t,y=v05,col sep=comma]{data/step.csv}; \addlegendentry{nonlinear, 0,5 m/s}
+  \addplot[ink,line width=0.9pt,densely dotted] table[x=t,y=lin,col sep=comma]{data/step.csv}; \addlegendentry{model linear, $T=\SI{\stepT}{s}$}
+\end{axis}
+\end{tikzpicture}
+\vspace{1.5mm}
+
+{\footnotesize\input{data/tabel_step}\par}
+\src{Model linear: $\dt p=v$, $\dt v=(v_{\text{cmd}}-v)/T$, dengan $T=\SI{\stepT}{s}$ ($R^2=\num{\stepR}$). LQR dirancang dari model kasar ini, lalu dinilai pada dinamika penuh.}
+\end{frame}

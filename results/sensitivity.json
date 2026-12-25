@@ -1,0 +1,982 @@
+[
+ {
+  "dead_time": 0.0,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.31363363386499865,
+  "max_error": 0.36126977043475444,
+  "final_error": 0.004611644157223061,
+  "in_spec": 0.21318289786223277,
+  "min_distance": 0.9999999999999998
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.4405226472708338,
+  "max_error": 0.5068209288019895,
+  "final_error": 0.006741619117598341,
+  "in_spec": 0.2013064133016627,
+  "min_distance": 0.9999999999999998
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.10154251813065926,
+  "max_error": 0.1650646318975403,
+  "final_error": 4.3569602508797264e-05,
+  "in_spec": 1.0,
+  "min_distance": 0.9553856903725888
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.23062691335919686,
+  "max_error": 0.34625218090024895,
+  "final_error": 0.002213078518221878,
+  "in_spec": 0.2369358669833729,
+  "min_distance": 0.9249114434962271
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.033578635074024726,
+  "max_error": 0.145654624002382,
+  "final_error": 9.584741725283674e-05,
+  "in_spec": 1.0,
+  "min_distance": 0.8825064454671804
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.14520378303990342,
+  "max_error": 0.33025234648129104,
+  "final_error": 0.0005005113201649758,
+  "in_spec": 0.9471793349168645,
+  "min_distance": 0.8504244126652234
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.05536471445748048,
+  "max_error": 0.22708893695270832,
+  "final_error": 0.001808492827727215,
+  "in_spec": 0.9580166270783849,
+  "min_distance": 0.8165890222108401
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.1557059223216849,
+  "max_error": 0.39596190823429106,
+  "final_error": 0.011064745914825359,
+  "in_spec": 0.9198931116389548,
+  "min_distance": 0.798197192776531
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.02888901106390771,
+  "max_error": 0.13006895184002637,
+  "final_error": 0.006975446393384854,
+  "in_spec": 1.0,
+  "min_distance": 0.8945075420753458
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.141154091563262,
+  "max_error": 0.316451435261272,
+  "final_error": 0.006449568030625552,
+  "in_spec": 0.9525237529691208,
+  "min_distance": 0.8606591416335598
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.10147651453302169,
+  "max_error": 0.16498029537344724,
+  "final_error": 5.456042246303472e-05,
+  "in_spec": 1.0,
+  "min_distance": 0.9553927680803713
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.23056152513326525,
+  "max_error": 0.34618777867799466,
+  "final_error": 0.0022118732267109253,
+  "in_spec": 0.23705463182897862,
+  "min_distance": 0.9249014489200057
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.02809192738424445,
+  "max_error": 0.12530723306806915,
+  "final_error": 0.0005324754689975064,
+  "in_spec": 1.0,
+  "min_distance": 0.899441389773958
+ },
+ {
+  "dead_time": 0.0,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.1441597937953402,
+  "max_error": 0.3126120429667667,
+  "final_error": 0.0008891630617840152,
+  "in_spec": 0.955641330166271,
+  "min_distance": 0.8648115753944549
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.3145305429722809,
+  "max_error": 0.3613178317676805,
+  "final_error": 0.004155478985345273,
+  "in_spec": 0.21318289786223277,
+  "min_distance": 0.9999999999999998
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.44150990864812806,
+  "max_error": 0.5068730992252226,
+  "final_error": 0.006341540312913918,
+  "in_spec": 0.2013064133016627,
+  "min_distance": 0.9999999999999998
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.10453045850763817,
+  "max_error": 0.1916205568444251,
+  "final_error": 0.012425194230085191,
+  "in_spec": 1.0,
+  "min_distance": 0.9323462900030675
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.23241115292755885,
+  "max_error": 0.3710907257522595,
+  "final_error": 0.031432718902042356,
+  "in_spec": 0.2449524940617577,
+  "min_distance": 0.9036994740217417
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.04254957484774413,
+  "max_error": 0.18253893507743607,
+  "final_error": 0.00039018543138447104,
+  "in_spec": 0.9840855106888359,
+  "min_distance": 0.8522513839235627
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.14916704162074682,
+  "max_error": 0.36200218123288136,
+  "final_error": 0.00046359176238899293,
+  "in_spec": 0.935273159144893,
+  "min_distance": 0.8249474755387795
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.06685219528787192,
+  "max_error": 0.2565740989239015,
+  "final_error": 0.021423858733318358,
+  "in_spec": 0.9469714964370546,
+  "min_distance": 0.7932719781074489
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.1616308181825427,
+  "max_error": 0.42154024653542094,
+  "final_error": 0.049291583797148264,
+  "in_spec": 0.9,
+  "min_distance": 0.7783928931997053
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.035763873779802495,
+  "max_error": 0.16002588932178208,
+  "final_error": 0.008537837123786063,
+  "in_spec": 0.994536817102138,
+  "min_distance": 0.8693766452726335
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.14311245353811025,
+  "max_error": 0.34340883210047507,
+  "final_error": 0.007662808741851346,
+  "in_spec": 0.9411817102137767,
+  "min_distance": 0.8385144210922633
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.10447044539738552,
+  "max_error": 0.19153757007866373,
+  "final_error": 0.012301643665891971,
+  "in_spec": 1.0,
+  "min_distance": 0.9323497082833176
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.23234817083462683,
+  "max_error": 0.37102795104817676,
+  "final_error": 0.031573779511812575,
+  "in_spec": 0.2449524940617577,
+  "min_distance": 0.90368519626739
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.03570047234838407,
+  "max_error": 0.15642872047104792,
+  "final_error": 0.0016789229082249113,
+  "in_spec": 1.0,
+  "min_distance": 0.8736286111809383
+ },
+ {
+  "dead_time": 0.1,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.14779602960903568,
+  "max_error": 0.3398739668052796,
+  "final_error": 0.002389146591810154,
+  "in_spec": 0.9413301662707839,
+  "min_distance": 0.8426877609829928
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.31579709443728704,
+  "max_error": 0.3844970801845004,
+  "final_error": 0.004893167620454242,
+  "in_spec": 0.2125890736342043,
+  "min_distance": 0.9785540715649791
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.44280861471392463,
+  "max_error": 0.5184688372347596,
+  "final_error": 0.006308953857641764,
+  "in_spec": 0.2013064133016627,
+  "min_distance": 0.9889359662901838
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.14804798999652607,
+  "max_error": 0.2696438408731129,
+  "final_error": 0.029879002602793015,
+  "in_spec": 0.7537410926365796,
+  "min_distance": 0.8023117618992176
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.2584813942521558,
+  "max_error": 0.41356120231336035,
+  "final_error": 0.23206449291577474,
+  "in_spec": 0.3698931116389548,
+  "min_distance": 0.794880588800639
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.0542141390141869,
+  "max_error": 0.22765405891925697,
+  "final_error": 0.0002076490017565158,
+  "in_spec": 0.9596199524940617,
+  "min_distance": 0.8160650890137486
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.15497169181940662,
+  "max_error": 0.39971588104934075,
+  "final_error": 0.0013429870146971945,
+  "in_spec": 0.9227434679334916,
+  "min_distance": 0.7952885611067908
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.09395093600141406,
+  "max_error": 0.2955244226443203,
+  "final_error": 0.1702756353163502,
+  "in_spec": 0.899020190023753,
+  "min_distance": 0.7752054931797376
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.17517235314808144,
+  "max_error": 0.4540982868456374,
+  "final_error": 0.1615507368263443,
+  "in_spec": 0.7983966745843232,
+  "min_distance": 0.765119698985404
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.045136691792899974,
+  "max_error": 0.1999205434063847,
+  "final_error": 0.01079243403404162,
+  "in_spec": 0.9792161520190025,
+  "min_distance": 0.8368032207403762
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.14734645426642518,
+  "max_error": 0.378315066073149,
+  "final_error": 0.009497992882998596,
+  "in_spec": 0.9305225653206651,
+  "min_distance": 0.8106311134759772
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.14805415899250074,
+  "max_error": 0.26970784722952695,
+  "final_error": 0.030131478404699673,
+  "in_spec": 0.7538004750593825,
+  "min_distance": 0.8022606686775247
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.258468711385725,
+  "max_error": 0.4136086859562722,
+  "final_error": 0.2321683143379721,
+  "in_spec": 0.37010095011876487,
+  "min_distance": 0.7948512904668281
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.046418177139252566,
+  "max_error": 0.19795083462935223,
+  "final_error": 0.003351296231835632,
+  "in_spec": 0.9786520190023751,
+  "min_distance": 0.8398357767814822
+ },
+ {
+  "dead_time": 0.22,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.15338415069564995,
+  "max_error": 0.3755268658452181,
+  "final_error": 0.004674327639317588,
+  "in_spec": 0.9287410926365794,
+  "min_distance": 0.8143102036182592
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.31678070636723593,
+  "max_error": 0.40539805147615865,
+  "final_error": 0.006206538825311303,
+  "in_spec": 0.21205463182897857,
+  "min_distance": 0.9606203053007635
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.44376111672084945,
+  "max_error": 0.5376493516967541,
+  "final_error": 0.005056006044837624,
+  "in_spec": 0.2013361045130641,
+  "min_distance": 0.9724866963740197
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.16525126876861043,
+  "max_error": 0.33701776277966106,
+  "final_error": 0.17294478244688932,
+  "in_spec": 0.6921021377672208,
+  "min_distance": 0.7718878563479178
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.27715236293373485,
+  "max_error": 0.48305609944279065,
+  "final_error": 0.14857627536751003,
+  "in_spec": 0.4153503562945368,
+  "min_distance": 0.7709721107567257
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.06239673832892249,
+  "max_error": 0.25759569228929363,
+  "final_error": 0.0014873845411896402,
+  "in_spec": 0.9474465558194772,
+  "min_distance": 0.7925558806814357
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.15943922411813943,
+  "max_error": 0.4242872365758559,
+  "final_error": 0.0015316954708299636,
+  "in_spec": 0.9150831353919241,
+  "min_distance": 0.7763785763397023
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.15378511613168167,
+  "max_error": 0.4149905750415768,
+  "final_error": 0.3458798638253917,
+  "in_spec": 0.8366686460807602,
+  "min_distance": 0.6733745423206497
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.2169980701189155,
+  "max_error": 0.47610854049972984,
+  "final_error": 0.27848503808829184,
+  "in_spec": 0.5429038004750594,
+  "min_distance": 0.6609132570572629
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.05235004644028938,
+  "max_error": 0.2284593987614202,
+  "final_error": 0.012366433089296991,
+  "in_spec": 0.9598277909738717,
+  "min_distance": 0.8139028264517048
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.15119968762683317,
+  "max_error": 0.40249470676866084,
+  "final_error": 0.010736972685494072,
+  "in_spec": 0.9245546318289788,
+  "min_distance": 0.7916073019070593
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.16542749781563562,
+  "max_error": 0.33712477540532576,
+  "final_error": 0.17108929478321994,
+  "in_spec": 0.690647268408551,
+  "min_distance": 0.771242734460625
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.2772634480607543,
+  "max_error": 0.4831639840791621,
+  "final_error": 0.15067589726388037,
+  "in_spec": 0.41410332541567696,
+  "min_distance": 0.7703776286360128
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.05421870806756688,
+  "max_error": 0.22704098086213217,
+  "final_error": 0.0046449895236522435,
+  "in_spec": 0.9584026128266034,
+  "min_distance": 0.8165631588988204
+ },
+ {
+  "dead_time": 0.3,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.15773376449388105,
+  "max_error": 0.40003435527312414,
+  "final_error": 0.006659481719564186,
+  "in_spec": 0.9203087885985749,
+  "min_distance": 0.7951028326629138
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.31775077693680387,
+  "max_error": 0.4241109017115196,
+  "final_error": 0.006560477751825977,
+  "in_spec": 0.2125890736342043,
+  "min_distance": 0.9447082589084049
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.44466675615744033,
+  "max_error": 0.5548376667454812,
+  "final_error": 0.00107600842847011,
+  "in_spec": 0.2014251781472684,
+  "min_distance": 0.9578330562532628
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.19393318649461727,
+  "max_error": 0.3985798779763852,
+  "final_error": 0.17115694369769194,
+  "in_spec": 0.6152612826603325,
+  "min_distance": 0.7282968050111889
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.2995813107427771,
+  "max_error": 0.5432651146616869,
+  "final_error": 0.33562741342119173,
+  "in_spec": 0.3961104513064133,
+  "min_distance": 0.7288159607891989
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.0697701705130717,
+  "max_error": 0.2834535027687054,
+  "final_error": 0.0025265686495467453,
+  "in_spec": 0.9376781472684087,
+  "min_distance": 0.7726738398277138
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.1636792041961777,
+  "max_error": 0.44529701749388206,
+  "final_error": 0.00013845624557358162,
+  "in_spec": 0.9074524940617579,
+  "min_distance": 0.7604962524671269
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.16497139612351647,
+  "max_error": 0.4845913748394307,
+  "final_error": 0.18225926277110163,
+  "in_spec": 0.841062945368171,
+  "min_distance": 0.6288824086317267
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.23203909211467272,
+  "max_error": 0.4952545840616775,
+  "final_error": 0.12055538264880519,
+  "in_spec": 0.5243764845605703,
+  "min_distance": 0.6367632763005245
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.059248715259093386,
+  "max_error": 0.25414204101064614,
+  "final_error": 0.013597828681613832,
+  "in_spec": 0.9495249406175775,
+  "min_distance": 0.7935930501971937
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.15484604554377596,
+  "max_error": 0.4238007849661648,
+  "final_error": 0.01152593021045154,
+  "in_spec": 0.9174881235154395,
+  "min_distance": 0.7751055234720836
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.19411668900690957,
+  "max_error": 0.398739943589495,
+  "final_error": 0.17446115476563478,
+  "in_spec": 0.6150237529691212,
+  "min_distance": 0.7281282179926819
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.29968891634896605,
+  "max_error": 0.5434244815364224,
+  "final_error": 0.33569597116258254,
+  "in_spec": 0.39593230403800483,
+  "min_distance": 0.7287752394458437
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.06135347499464159,
+  "max_error": 0.2528979055408923,
+  "final_error": 0.006322740278699457,
+  "in_spec": 0.9461104513064132,
+  "min_distance": 0.7962594963586361
+ },
+ {
+  "dead_time": 0.37,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.16190216244172745,
+  "max_error": 0.4214400039039045,
+  "final_error": 0.0090952552451953,
+  "in_spec": 0.9136579572446555,
+  "min_distance": 0.7786116614011765
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.31900996496041933,
+  "max_error": 0.4456584769691975,
+  "final_error": 0.002956219381601355,
+  "in_spec": 0.2125890736342043,
+  "min_distance": 0.926506351756006
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.44580523641645736,
+  "max_error": 0.5748631544305621,
+  "final_error": 0.008745373102857834,
+  "in_spec": 0.20157363420427554,
+  "min_distance": 0.9408718791202055
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.2110458705252757,
+  "max_error": 0.46554910589707327,
+  "final_error": 0.24827438588459566,
+  "in_spec": 0.6272565320665083,
+  "min_distance": 0.7233593639612271
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.3176585599811733,
+  "max_error": 0.6100429118061412,
+  "final_error": 0.1319356450073998,
+  "in_spec": 0.4248218527315915,
+  "min_distance": 0.723545982238165
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.0784222173713998,
+  "max_error": 0.3123446624476572,
+  "final_error": 0.0017267621229391627,
+  "in_spec": 0.9288301662707836,
+  "min_distance": 0.7508614527975555
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.1688893351615285,
+  "max_error": 0.4686452230871967,
+  "final_error": 0.005951780540008245,
+  "in_spec": 0.8990498812351543,
+  "min_distance": 0.7431067792721445
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.17304328391139046,
+  "max_error": 0.41547902873781145,
+  "final_error": 0.3593640739636969,
+  "in_spec": 0.7173990498812352,
+  "min_distance": 0.6742317230038549
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.24643249273472603,
+  "max_error": 0.5169266772864307,
+  "final_error": 0.10667501559712908,
+  "in_spec": 0.4896080760095011,
+  "min_distance": 0.6706453353041116
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.06770098289339238,
+  "max_error": 0.2836299144019564,
+  "final_error": 0.013913324101334834,
+  "in_spec": 0.9404394299287411,
+  "min_distance": 0.7706274374215647
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.15935474438644853,
+  "max_error": 0.4478391968054706,
+  "final_error": 0.011970303156782224,
+  "in_spec": 0.9104216152019002,
+  "min_distance": 0.756681238360126
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.21107785200019435,
+  "max_error": 0.4657660104156779,
+  "final_error": 0.23985092730544788,
+  "in_spec": 0.6271971496437054,
+  "min_distance": 0.7230242020199434
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.31773770256808137,
+  "max_error": 0.6102566987535966,
+  "final_error": 0.14278104588658752,
+  "in_spec": 0.4245843230403801,
+  "min_distance": 0.7231530662818656
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.06979530952861919,
+  "max_error": 0.28234797372187714,
+  "final_error": 0.010177389880188658,
+  "in_spec": 0.9368171021377674,
+  "min_distance": 0.7735070602761491
+ },
+ {
+  "dead_time": 0.45,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.1670632520309228,
+  "max_error": 0.44555647660155007,
+  "final_error": 0.011634182472195432,
+  "in_spec": 0.8916864608076012,
+  "min_distance": 0.7603185132740617
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "P_tesis",
+  "latency": "normal",
+  "rmse": 0.3217248590378995,
+  "max_error": 0.48318061195650663,
+  "final_error": 0.022414053988715453,
+  "in_spec": 0.2125890736342043,
+  "min_distance": 0.8952131438109975
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "P_tesis",
+  "latency": 500,
+  "rmse": 0.4481491893741281,
+  "max_error": 0.6108255348059808,
+  "final_error": 0.03655003014323073,
+  "in_spec": 0.2016330166270784,
+  "min_distance": 0.9106524933487226
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "P",
+  "latency": "normal",
+  "rmse": 0.280629168813668,
+  "max_error": 0.5758682958921372,
+  "final_error": 0.4659318911886972,
+  "in_spec": 0.48218527315914483,
+  "min_distance": 0.6479248815022347
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "P",
+  "latency": 500,
+  "rmse": 0.37651717733469264,
+  "max_error": 0.7209160030012807,
+  "final_error": 0.32110284879542683,
+  "in_spec": 0.32158551068883606,
+  "min_distance": 0.6487456380258438
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "PV",
+  "latency": "normal",
+  "rmse": 0.09417969425787145,
+  "max_error": 0.36082294191887626,
+  "final_error": 0.012324805317177945,
+  "in_spec": 0.9145190023752969,
+  "min_distance": 0.7153817867327733
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "PV",
+  "latency": 500,
+  "rmse": 0.178953622376798,
+  "max_error": 0.5079967438142884,
+  "final_error": 0.027925942013548498,
+  "in_spec": 0.8842042755344417,
+  "min_distance": 0.7146107055550428
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "PID",
+  "latency": "normal",
+  "rmse": 0.1849412932455285,
+  "max_error": 0.5213740623008549,
+  "final_error": 0.5209679716273283,
+  "in_spec": 0.7036520190023754,
+  "min_distance": 0.6076720987652461
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "PID",
+  "latency": 500,
+  "rmse": 0.26230010937540177,
+  "max_error": 0.5540946434740479,
+  "final_error": 0.38483987016375876,
+  "in_spec": 0.5380641330166271,
+  "min_distance": 0.694097758543467
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "LQR",
+  "latency": "normal",
+  "rmse": 0.08356123317452692,
+  "max_error": 0.3342566347905897,
+  "final_error": 0.011788692365552866,
+  "in_spec": 0.9258610451306414,
+  "min_distance": 0.7324157689777131
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "LQR",
+  "latency": 500,
+  "rmse": 0.16839545262878558,
+  "max_error": 0.4885672066554384,
+  "final_error": 0.02353644205075811,
+  "in_spec": 0.8814726840855107,
+  "min_distance": 0.7262410937851392
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "APF",
+  "latency": "normal",
+  "rmse": 0.28070992865446,
+  "max_error": 0.5761639693335514,
+  "final_error": 0.46630560072443916,
+  "in_spec": 0.48242280285035627,
+  "min_distance": 0.647733904660837
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "APF",
+  "latency": 500,
+  "rmse": 0.37660174116243655,
+  "max_error": 0.7212126645144339,
+  "final_error": 0.3193435266796501,
+  "in_spec": 0.3214370546318289,
+  "min_distance": 0.6485745715981241
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "SMC",
+  "latency": "normal",
+  "rmse": 0.08533200994258351,
+  "max_error": 0.33265699553160516,
+  "final_error": 0.017015649725636784,
+  "in_spec": 0.9210213776722089,
+  "min_distance": 0.7358325364931746
+ },
+ {
+  "dead_time": 0.59,
+  "controller": "SMC",
+  "latency": 500,
+  "rmse": 0.17732789408181548,
+  "max_error": 0.4863344887848139,
+  "final_error": 0.004715615263476835,
+  "in_spec": 0.8624109263657959,
+  "min_distance": 0.7301742067113468
+ }
+]

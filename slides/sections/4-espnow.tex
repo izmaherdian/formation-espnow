@@ -1,0 +1,81 @@
+\section{Komunikasi ESP-NOW}
+\begin{frame}{Latency: follower mengejar posisi leader yang sudah lewat}
+\centering
+\begin{tikzpicture}[x=9.8mm,y=9mm]
+  \draw[->,line width=0.7pt](0,2)--(10.9,2) node[lab,above]{waktu}; \draw[->,line width=0.7pt](0,0)--(10.9,0);
+  \node[lab,left]at(0,2){leader mengirim}; \node[lab,left]at(0,0){follower menerima};
+  \foreach \i/\d in {1/1.5,2.5/1.7,7/1.4,8.5/1.6}{\fill[ink](\i,2)circle(2pt); \draw[->,accent,line width=0.8pt](\i,2)--(\i+\d,0.06);}
+  \foreach \i in {4,5.5}{\fill[ink](\i,2)circle(2pt); \draw[bad,line width=0.8pt](\i,2)--(\i+0.8,0.95); \node[bad,font=\small]at(\i+0.85,0.88){$\times$};}
+  \draw[dim](1,2.35)--(2.5,2.35) node[lab,midway,above]{20 ms};
+  \draw[dim](1,-0.35)--(2.5,-0.35) node[lab,midway,below]{latency};
+  \draw[muted,densely dotted](1,2)--(1,-0.35);
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},bad](4.2,-0.15)--(8.4,-0.15) node[lab,midway,below=2mm,text=ink]{paket hilang: posisi terakhir ditahan};
+\end{tikzpicture}
+\vspace{4mm}
+
+{\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & ESP-NOW normal & \multicolumn{3}{c}{diuji}\\\cmidrule(l){3-5}
+Latency rata-rata $\bar\tau$ & 18,7 ms & 100 ms & 500 ms & 1000 ms\\
+\midrule
+Posisi leader tertinggal, $v\,\bar\tau$ & 0,6 cm & 3 cm & 15 cm & 30 cm\\
+Umur data dalam hitungan paket & 1 & 5 & 25 & 50\\
+\bottomrule
+\end{tabular}\par}
+\src{Leader melaju $v=\SI{0.3}{m/s}$. Latency tiap paket acak: $\tau_k=\max(0,\ \bar\tau+\sigma_\tau\xi_k)$, $\xi_k\sim\mathcal N(0,1)$. Paket yang tersusul oleh paket lebih baru dibuang.}
+\end{frame}
+
+\begin{frame}{Paket hilang: acak, berkelompok, atau putus total}
+\begin{columns}[c,onlytextwidth]
+\column{0.46\textwidth}\centering
+\begin{tikzpicture}[scale=0.85]
+  \node[circle,draw=ink,minimum size=15mm,align=center,font=\scriptsize](g)at(0,0){\key{Baik}\\terkirim};
+  \node[circle,draw=bad,minimum size=15mm,align=center,font=\scriptsize,fill=bad!6](b)at(3,0){\key{Buruk}\\hilang};
+  \draw[sig](g)to[bend left=22]node[lab,above]{$p$}(b); \draw[sig](b)to[bend left=22]node[lab,below]{$r$}(g);
+  \draw[sig](g)to[loop,out=215,in=145,looseness=4](g); \draw[sig](b)to[loop,out=35,in=-35,looseness=4](b); \node[lab]at(-1.0,0.98){$1-p$}; \node[lab]at(4.0,0.98){$1-r$};
+\end{tikzpicture}
+\column{0.5\textwidth}\centering
+\begin{tikzpicture}[x=2.05mm,y=9mm]
+  \foreach \i in {0,...,27}{\fill[accent!75](\i,2)rectangle++(0.75,0.45); \fill[accent!75](\i,1)rectangle++(0.75,0.45); \fill[accent!75](\i,0)rectangle++(0.75,0.45);}
+  \foreach \i in {2,5,6,10,13,17,18,22,25}{\fill[bad!25](\i,2)rectangle++(0.75,0.45);}
+  \foreach \i in {4,5,6,7,8,18,19,20,21}{\fill[bad!25](\i,1)rectangle++(0.75,0.45);}
+  \foreach \i in {8,...,27}{\fill[bad!25](\i,0)rectangle++(0.75,0.45);}
+  \node[lab,anchor=south west]at(0,2.47){acak}; \node[lab,anchor=south west]at(0,1.47){berkelompok, rata-rata 5 paket}; \node[lab,anchor=south west]at(0,0.47){putus total 1 atau 3 detik};
+  \fill[accent!75](0,-0.6)rectangle++(0.75,0.3); \node[note,right]at(0.9,-0.45){terkirim}; \fill[bad!25](9,-0.6)rectangle++(0.75,0.3); \node[note,right]at(9.9,-0.45){hilang};
+\end{tikzpicture}
+\end{columns}
+\vspace{3mm}
+\centering
+{\footnotesize\begin{tabular}{@{}llll@{}}
+\toprule
+ & Acak & Berkelompok & Putus total\\
+\midrule
+Model & tiap paket berdiri sendiri & Gilbert \cite{gilbert1960}, dua keadaan & semua paket hilang\\
+Rentang uji & 0--90\% & 10--80\% & 1 dan 3 s\\
+Contoh & 60\% hilang & 60\% hilang & 3 s\\
+Paket hilang berturut-turut & rata-rata 2,5 (50 ms) & rata-rata 5 (100 ms) & 150 (3 s)\\
+Leader bergerak selama itu & 1,5 cm & 3 cm & 90 cm\\
+\bottomrule
+\end{tabular}\par}
+\src{Gilbert: $r=1/\bar L$ dan $p=r\,\ell/(1-\ell)$, dengan $\ell$ bagian paket hilang dan $\bar L$ panjang rata-rata kelompok.}
+\end{frame}
+
+\begin{frame}{Angka gangguan dan sumbernya}
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Besaran & ESP-NOW normal & Rentang uji & Sumber nilai normal \\
+\midrule
+Laju kirim & 50 Hz & tetap & tesis \cite{argiliana2025}\\
+Latency rata-rata & 18,7 ms & 0--1000 ms & tesis \cite{argiliana2025}\\
+Sebaran latency & 1,9 ms & tetap & uji 3 robot \cite{caniago2026}\\
+Paket hilang & 1,9\% & 0--90\% & uji 3 robot \cite{caniago2026}\\
+Panjang kelompok & acak & 5 paket (100 ms) & asumsi\\
+Komunikasi putus & tidak ada & 1 dan 3 s & asumsi\\
+Angin konstan & tidak ada & 1--8 m/s & diperluas dari \cite{herdian2026}\\
+Gust & tidak ada & 2--4 m/s, 4 s tiap 10 s & \cite{herdian2026}\\
+Error GPS per sumbu & tidak ada & 0,25--1,27 m & CEP 1,5 m \cite{ublox}\\
+\bottomrule
+\end{tabular}
+\src{Kondisi pembanding \key{komunikasi sempurna}: sama dengan ESP-NOW normal, tetapi latency dan paket hilang nol.\\Latency di atas 50 ms jauh melebihi pengukuran dalam ruangan (paling tinggi 36,8 ms pada 7 robot \cite{caniago2026}). Rentang ini sengaja dibuat ekstrem untuk mencari batas.}
+\end{frame}

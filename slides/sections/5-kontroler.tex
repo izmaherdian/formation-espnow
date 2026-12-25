@@ -1,0 +1,240 @@
+\section{Kontroler yang dibandingkan}
+\begin{frame}{Semua kontroler menerima informasi yang sama}
+\centering
+\begin{tikzpicture}[node distance=4mm,scale=0.9,transform shape]
+  \node[blk,text width=36mm](a){posisi leader terakhir $\hat{\mathbf p}_L$}; \node[blk,text width=36mm,below=2mm of a](b){kecepatan leader $\vL$\\(ditaksir dari posisi)};
+  \node[blk,text width=36mm,below=2mm of b](c){posisi follower lain}; \node[blk,text width=36mm,below=2mm of c](d){posisi dan kecepatan sendiri};
+  \node[hot,right=16mm of $(b.east)!0.5!(c.east)$,minimum height=16mm,text width=24mm](k){\key{Kontroler}}; \node[blk,right=12mm of k](s){batas\\$\pm0{,}5$ m/s}; \node[lab,right=8mm of s](o){$\mathbf v_{\text{cmd}}$};
+  \foreach \x in {a,b,c,d}{\draw[sig](\x.east)-- ++(6mm,0)|-(k.west);} \draw[sig](k)--(s); \draw[sig](s)--(o);
+\end{tikzpicture}
+\vspace{3mm}
+
+{\small\setlength{\tabcolsep}{7pt}\begin{tabular}{@{}l*{7}{c}@{}}
+\toprule
+Data yang dipakai & \kepalakontroler\\
+\midrule
+Posisi leader terakhir & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+Posisi sendiri & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+Kecepatan leader (taksiran) & -- & -- & \checkmark & -- & \checkmark & -- & \checkmark\\
+Kecepatan sendiri & -- & -- & -- & -- & \checkmark & -- & \checkmark\\
+Posisi follower lain & -- & -- & -- & -- & -- & \checkmark & --\\
+\bottomrule
+\end{tabular}\par}
+\src{Paket hanya berisi posisi. Kecepatan leader ditaksir dari dua posisi berurutan, lalu disaring \SI{0.2}{s}.}
+\end{frame}
+
+\begin{frame}{P: kecepatan sebanding dengan error}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=9.5mm]
+  \node[lab](r){$\hat{\mathbf p}_L+\mathbf d_i$}; \node[sum,right=6mm of r](s){}; \node[hot,right=of s](k){$k_p$}; \node[blk,right=of k](d){drone}; \node[lab,right=6mm of d](o){$\mathbf p_i$};
+  \draw[sig](r)--(s); \draw[sig](s)--node[lab,above]{$\mathbf e$}(k); \draw[sig](k)--node[lab,above]{$\mathbf v_{\text{cmd}}$}(d); \draw[sig](d)--(o); \draw[sig]([xshift=3mm]d.east)-- ++(0,-10mm)-|node[lab,pos=0.92,left]{$-$}(s);
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=k_p\,\mathbf e$\par}\vspace{2.5mm}
+\kartu{posisi leader, posisi sendiri}
+{$k_p$: tesis 0,85; hasil penalaan \kpTala}
+{\key{tertinggal} $v_L/k_p$: \tetapPt{} cm (tesis), \tetapP{} cm (ditala)}
+{maju melewati posisi \lewatPt{} cm (tesis), \lewatP{} cm (ditala)}
+{paling sederhana, hanya satu gain}
+{selalu tertinggal selama leader bergerak}
+\end{columns}
+\end{frame}
+
+\begin{frame}{P $+\,\vL$: menambahkan kecepatan leader}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=9mm]
+  \node[lab](r){$\hat{\mathbf p}_L+\mathbf d_i$}; \node[sum,right=6mm of r](s){}; \node[hot,right=of s](k){$k_p$}; \node[sum,right=6mm of k](p){+}; \node[blk,right=of p](d){drone}; \node[lab,right=6mm of d](o){$\mathbf p_i$};
+  \node[hot,above=6mm of p](v){$\vL$}; \draw[sig](v)--(p);
+  \draw[sig](r)--(s); \draw[sig](s)--node[lab,above]{$\mathbf e$}(k); \draw[sig](k)--(p); \draw[sig](p)--node[lab,above]{$\mathbf v_{\text{cmd}}$}(d); \draw[sig](d)--(o); \draw[sig]([xshift=3mm]d.east)-- ++(0,-10mm)-|node[lab,pos=0.92,left]{$-$}(s);
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=\vL+k_p\,\mathbf e$\par}\vspace{2.5mm}
+\kartu{posisi dan kecepatan leader, posisi sendiri}
+{$k_p=\kpPV$ dari penalaan, lebih kecil dari gain tesis}
+{hampir tidak tertinggal: \tetapPV{} cm, karena $\vL$}
+{maju melewati posisi \lewatPV{} cm, sampai $\vL$ turun ke nol}
+{hampir seteliti LQR dengan satu gain saja}
+{gain kecil, jadi lebih lambat mengoreksi gust}
+\end{columns}
+\end{frame}
+
+\begin{frame}{PID: integral menghapus ketertinggalan}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=6mm]
+  \node[sum](s){}; \node[lab,left=5mm of s](r){$\hat{\mathbf p}_L+\mathbf d_i$};
+  \node[hot,right=9mm of s](k){$k_p$}; \node[hot,above=3mm of k](i){$k_i\int$}; \node[hot,below=3mm of k](d){$k_d\,\frac{d}{dt}$};
+  \node[sum,right=9mm of k](p){+}; \node[blk,right=9mm of p](q){drone}; \node[lab,right=5mm of q](o){$\mathbf p_i$};
+  \draw[sig](r)--(s); \draw[sig](s)--node[lab,above,pos=0.35]{$\mathbf e$}(k); \draw[sig]($(s.east)+(4.5mm,0)$)|-(i); \draw[sig]($(s.east)+(4.5mm,0)$)|-(d);
+  \draw[sig](k)--(p); \draw[sig](i)-|(p); \draw[sig](d)-|(p); \draw[sig](p)--node[lab,above]{$\mathbf v_{\text{cmd}}$}(q); \draw[sig](q)--(o);
+  \draw[sig]([xshift=2.5mm]q.east)-- ++(0,-17mm)-|node[lab,pos=0.95,left]{$-$}(s);
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=k_p\mathbf e+k_i\!\int\!\mathbf e\,dt+k_d\,\dt{\mathbf e}$\par}\vspace{2.5mm}
+\kartu{posisi leader, posisi sendiri}
+{$k_p$, $k_i$, $k_d$ dari penalaan}
+{hampir tidak tertinggal: \tetapPID{} cm, karena integral}
+{maju melewati posisi \key{\lewatPID{} cm}, karena integral belum kosong}
+{tidak tertinggal, tanpa perlu kecepatan leader}
+{paling jauh melewati posisi saat leader berhenti}
+\end{columns}
+\end{frame}
+
+\begin{frame}{LQR: memakai kecepatan leader dan gain dari model}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[node distance=6mm]
+  \node[blk](x){$e,\ \dt e,\ \int e$}; \node[hot,right=of x](k){$-K$}; \node[sum,right=of k](p){+}; \node[blk,right=9mm of p](d){drone};
+  \node[hot,above=6mm of p](v){$\vL$}; \draw[sig](x)--(k); \draw[sig](k)--(p); \draw[sig](v)--(p); \draw[sig](p)--node[lab,above]{$\mathbf v_{\text{cmd}}$}(d);
+  \draw[sig](d.south)-- ++(0,-6mm)-|(x);
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=\vL-K\,[\,e,\ \dt e,\ \textstyle\int e\,]^{\!\top}$\par}\vspace{2.5mm}
+\kartu{posisi dan kecepatan leader, posisi dan kecepatan sendiri}
+{bobot dari penalaan, lalu $K$ dihitung dari model}
+{hampir tidak tertinggal: \tetapLQR{} cm, karena $\vL$}
+{maju melewati posisi \lewatLQR{} cm, sampai $\vL$ turun ke nol}
+{termasuk yang paling teliti di hampir semua kondisi}
+{perlu model dan taksiran kecepatan; lebih terganggu gust}
+\end{columns}
+\end{frame}
+
+\begin{frame}{APF: ditarik ke posisi formasi, ditolak drone terdekat}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{0.92\linewidth}{!}{\begin{tikzpicture}[scale=1.15]
+  \coordinate(L)at(1.2,0.9); \coordinate(F)at(0,0);
+  \draw[cAPF!60,dashed](L)circle(1.55*0.95); \node[note]at(1.2,2.6){radius tolakan $r_0$};
+  \node[drone,fill=ink,minimum size=4mm]at(L){}; \node[drone,fill=cAPF,minimum size=4mm]at(F){};
+  \node[lab,right=2mm]at(L){drone lain}; \node[circle,draw=muted,dashed,minimum size=4mm,inner sep=0](g)at(1.5,-0.9){}; \node[lab,right=1mm]at(g.east){posisi formasi};
+  \draw[->,cP,line width=1.3pt,shorten <=2mm](F)--($(F)!0.62!(g)$) node[lab,below left=0mm and -2mm,text=ink]{tarikan};
+  \draw[->,bad,line width=1.3pt,shorten <=2mm](F)--(-0.95,-0.71) node[lab,left,text=ink]{tolakan};
+  \draw[dim]($(F)+(-0.14,0.18)$)--($(L)+(-0.14,0.18)$) node[lab,midway,above left=-1mm]{$d$};
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=k_{a}\mathbf e+\!\!\sum_{d_j<r_0}\!k_{r}\Big(\frac1{d_j}-\frac1{r_0}\Big)\frac{\hat{\mathbf n}_j}{d_j^{2}}$\par}\vspace{2.5mm}
+\kartu{posisi leader, posisi sendiri, posisi follower lain}
+{$k_a$, $k_r$, $r_0$ dari penalaan}
+{\key{tertinggal} \tetapAPF{} cm, sama seperti P}
+{maju melewati posisi \lewatAPF{} cm, sama seperti P}
+{menjauh sendiri bila drone lain terlalu dekat}
+{tanpa drone dekat atau rintangan, tidak ada bedanya dari P}
+\end{columns}
+\src{Bentuk dasar Khatib \cite{khatib1985}. $\hat{\mathbf n}_j$ mengarah menjauhi drone lain; $r_0<\SI{1}{m}$ supaya tolakan nol saat jarak formasi tepat.}
+\end{frame}
+
+\begin{frame}{SMC: dorongan koreksi dengan batas tetap}
+\begin{columns}[c,onlytextwidth]
+\column{0.44\textwidth}\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}
+\begin{axis}[width=7.4cm,height=5.6cm,xmin=-3,xmax=3,ymin=-1.5,ymax=1.5,xlabel={$s/\phi$},ylabel={dorongan koreksi / $(T\eta)$},xtick={-3,-1,0,1,3},ytick={-1,0,1}]
+  \fill[accent!12](axis cs:-1,-1.5)rectangle(axis cs:1,1.5);
+  \addplot[cSMC,line width=1.6pt] coordinates{(-3,-1)(-1,-1)(1,1)(3,1)};
+  \addplot[muted,densely dashed,line width=0.9pt] coordinates{(-1.5,-1.5)(1.5,1.5)};
+  \node[lab,align=center]at(axis cs:0,-1.25){lapisan batas}; \node[lab,anchor=north]at(axis cs:2.05,0.95){tertahan di batas}; \node[note,anchor=east]at(axis cs:1.05,1.3){linear};
+\end{axis}
+\end{tikzpicture}}
+\column{0.545\textwidth}\centering
+{\small$\displaystyle \mathbf v_{\text{cmd}}=\mathbf v_i+T\big[\lambda\dt{\mathbf e}+\eta\,\mathrm{sat}(\mathbf s/\phi)\big],\quad \mathbf s=\dt{\mathbf e}+\lambda\mathbf e$\par}\vspace{2.5mm}
+\kartu{posisi dan kecepatan leader, posisi dan kecepatan sendiri}
+{$\lambda$, $\eta$, $\phi$ dari penalaan; $T$ sama dengan LQR}
+{hampir tidak tertinggal: \tetapSMC{} cm, karena $\vL$}
+{maju melewati posisi \lewatSMC{} cm, sampai $\vL$ turun ke nol}
+{seteliti LQR pada error kecil}
+{dorongan koreksi maksimum \smcBatasA{} cm/s, jadi \key{lambat pulih} dari error besar}
+\end{columns}
+\src{$\mathrm{sat}$ menggantikan $\mathrm{sign}$ supaya perintah tidak bergetar di dekat $\mathbf s=0$. $\dt{\mathbf e}=\vL-\mathbf v_i$, dengan $\mathbf v_i$ kecepatan sendiri.}
+\end{frame}
+
+\begin{frame}{Semua kontroler berdampingan}
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l*{7}{r}@{}}
+\toprule
+ & \kepalakontroler\\
+\midrule
+Suku pada perintah & $\mathbf e$ & $\mathbf e$ & $\vL,\mathbf e$ & $\mathbf e,\int\!\mathbf e,\dt{\mathbf e}$ & $\vL,\mathbf e,\dt{\mathbf e},\int\!\mathbf e$ & $\mathbf e$, tolakan & $\vL,\mathbf e,\dt{\mathbf e}$\\
+Jumlah yang ditala & 0 & 1 & 1 & 3 & 3 & 3 & 3\\
+Memakai kecepatan leader & tidak & tidak & \key{ya} & tidak & \key{ya} & tidak & \key{ya}\\
+Memakai integral & tidak & tidak & tidak & \key{ya} & sangat kecil & tidak & tidak\\
+Menjauhi drone lain & tidak & tidak & tidak & tidak & tidak & \key{ya} & tidak\\
+Linear & ya & ya & ya & ya & ya & tidak & tidak\\
+\midrule
+Tertinggal saat melaju tetap (cm) & \tetapPt & \tetapP & \tetapPV & \tetapPID & \tetapLQR & \tetapAPF & \tetapSMC\\
+Melewati posisi saat berhenti (cm) & \lewatPt & \lewatP & \lewatPV & \lewatPID & \lewatLQR & \lewatAPF & \lewatSMC\\
+\bottomrule
+\end{tabular}
+\src{Dua baris terakhir: lintasan lurus, ESP-NOW normal, dari ulangan yang digambar di bab Hasil. Semua cukup ringan untuk ESP32: beberapa penjumlahan dan perkalian tiap 20 ms. Semua dibatasi \SI{0.5}{m/s} per sumbu.}
+\end{frame}
+
+\begin{frame}{Dari mana gain LQR berasal}
+\centering\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright}p{0.19\textwidth}>{\raggedright}p{0.50\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Langkah & Rumus & Arti\\
+\midrule
+1. Keadaan tiap sumbu & $x=[\,e,\ \dt e,\ \int e\,]^{\!\top}$ & error, lajunya, jumlahnya\\\addlinespace
+2. Model linear & $\dt x=\begin{bmatrix}0&1&0\\0&-\tfrac1T&0\\1&0&0\end{bmatrix}x+\begin{bmatrix}0\\-\tfrac1T\\0\end{bmatrix}u$ & $T=\SI{\stepT}{s}$ dari respons kecepatan\\\addlinespace
+3. Yang diperkecil & $\int_0^\infty\!\big(q_e e^2+q_v\dt e^{\,2}+q_i(\int\! e)^2+u^2\big)dt$ & bobot $q$ dari penalaan\\\addlinespace
+4. Persamaan Riccati \cite{anderson2007} & $A^{\!\top}\!X+XA-XBB^{\!\top}\!X+Q=0$ & diselesaikan sekali di komputer\\\addlinespace
+5. Gain & $K=B^{\!\top}\!X,\quad u=-Kx$ & ESP32 hanya mengalikan\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Tambahan: memprediksi posisi leader saat ini}
+\centering
+\begin{tikzpicture}[scale=1.2]
+  \draw[muted,line width=0.6pt](0,0)--(5,0);
+  \node[drone,fill=muted,minimum size=4mm](a)at(1,0){}; \node[drone,fill=ink,minimum size=4mm](c)at(4,0){}; \node[circle,draw=accent,line width=1.1pt,dashed,minimum size=5.5mm](b)at(3.75,0){};
+  \node[lab,below=2mm of a,align=center]{posisi pada\\paket terakhir}; \node[lab,above=2.5mm of c,align=center]{posisi\\sebenarnya}; \node[lab,below=2mm of b,align=center]{prediksi};
+  \draw[->,accent,line width=1.1pt](1.2,0.18)to[bend left=28]node[lab,above,text=ink]{$\vL\cdot$ umur data}(3.55,0.22);
+\end{tikzpicture}
+\vspace{3mm}
+
+{\small\setlength{\tabcolsep}{5pt}\begin{tabular}{@{}lll@{}}
+\toprule
+ & \key{Tanpa prediksi} & \key{Dengan prediksi}\\
+\midrule
+Posisi leader yang dipakai & $\mathbf p_L(t_k)$ & $\mathbf p_L(t_k)+\vL\min(t-t_k,\ \SI{0.5}{s})$\\
+Hitungan tambahan & tidak ada & satu perkalian, satu penjumlahan\\
+Kebutuhan & tidak ada & jam yang sama antar-drone (waktu GPS)\\
+Leader melaju tetap & tertinggal $v\,\tau$ & hampir tidak tertinggal sampai 0,5 s\\
+Leader tiba-tiba berhenti & posisi leader tidak terlewati & posisi leader sesaat terlewati\\
+Berlaku untuk & semua kontroler & semua kontroler\\
+\bottomrule
+\end{tabular}\par}
+\end{frame}
+
+\begin{frame}{Penalaan: prosedur dan anggaran yang sama untuk semua}
+\begin{columns}[c,onlytextwidth]
+\column{0.45\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.0cm,xlabel={putaran pencarian},ylabel={biaya $J$ terbaik},xmin=0.8,xmax=7.6,xtick={1,...,7},ymin=0,ymax=0.35,legend columns=3,legend style={at={(0.5,1.02)},anchor=south}]
+  \addplot[sP] table[x=round,y=P,col sep=comma]{data/tuning.csv}; \addlegendentry{P (ditala)}
+  \addplot[sAPF] table[x=round,y=APF,col sep=comma]{data/tuning.csv}; \addlegendentry{APF}
+  \addplot[sPV] table[x=round,y=PV,col sep=comma]{data/tuning.csv}; \addlegendentry{P $+\,\vL$}
+  \addplot[sSMC] table[x=round,y=SMC,col sep=comma]{data/tuning.csv}; \addlegendentry{SMC}
+  \addplot[sPID] table[x=round,y=PID,col sep=comma]{data/tuning.csv}; \addlegendentry{PID}
+  \addplot[sLQR] table[x=round,y=LQR,col sep=comma]{data/tuning.csv}; \addlegendentry{LQR}
+\end{axis}
+\end{tikzpicture}
+\column{0.53\textwidth}\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{20mm}>{\raggedright\arraybackslash}p{48mm}@{}}
+\toprule
+Aturan & Sama untuk semua yang ditala\\
+\midrule
+Yang diperkecil & $J=\text{RMSE}+\num{0.1}\cdot\text{kekasaran perintah}$\\
+Anggaran & \nCand{} kandidat, dua titik awal\\
+Kondisi & ESP-NOW normal, gangguan gabungan\\
+Lintasan & persegi dan berhenti mendadak\\
+Ulangan acak & berbeda dari ulangan untuk menguji\\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+{\scriptsize\input{data/tabel_gain}\par}
+\end{columns}
+\src{P (tesis) sengaja tidak ditala: $k_p=0{,}85$ adalah rata-rata tabel gain di tesis.}
+\end{frame}

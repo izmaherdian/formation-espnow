@@ -1,0 +1,106 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage[sfdefault,lining]{FiraSans}
+\usepackage[scale=0.9]{FiraMono}
+\usefonttheme[onlymath]{serif}
+\usepackage{amsmath,amssymb,booktabs,array,siunitx}
+\sisetup{output-decimal-marker={,},group-separator={.},per-mode=symbol,range-phrase={--},range-units=single,mode=text}
+\usepackage{appendixnumberbeamer}
+\usepackage[backend=biber,style=ieee,maxnames=3,url=false]{biblatex}
+\DeclareLanguageMapping{indonesian}{english}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\scriptsize}
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+\setbeamercolor{bibliography entry author}{fg=ink}\setbeamercolor{bibliography entry title}{fg=ink}
+\setbeamercolor{bibliography entry location}{fg=ink}\setbeamercolor{bibliography entry note}{fg=ink}
+\usepackage{pgfplots,pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,angles,quotes,shapes.geometric,decorations.pathreplacing}
+
+% ---------- warna: satu warna tetap per kontroler
+\definecolor{ink}{HTML}{191919}
+\definecolor{muted}{HTML}{666666}
+\definecolor{hair}{HTML}{E0E0E0}
+\definecolor{wash}{HTML}{F4F4F4}
+\definecolor{accent}{HTML}{1B4F8F}
+\definecolor{bad}{HTML}{C62828}
+\definecolor{cPtesis}{HTML}{7A7A7A}
+\definecolor{cP}{HTML}{257DE0}
+\definecolor{cPID}{HTML}{F47230}
+\definecolor{cLQR}{HTML}{00B894}
+\definecolor{cAPF}{HTML}{6A4CE2}
+\definecolor{cPV}{HTML}{C2185B}
+\definecolor{cSMC}{HTML}{7B8F00}
+
+% ---------- tema
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{item}{fg=muted}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{0.25ex}{\scriptsize\textbullet}}
+\setbeamertemplate{itemize subitem}{--}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{frametitle}{\vspace{3.5mm}\insertframetitle\par\vspace{-1mm}}
+\setbeamertemplate{footline}{\hspace{9mm}{\color{muted}\tiny\insertsectionhead\hfill\insertframenumber\hspace{9mm}}\vspace{2.5mm}}
+\setbeamertemplate{title page}{\vspace{16mm}{\usebeamerfont{title}\inserttitle\par}\vspace{4mm}%
+  {\color{muted}\usebeamerfont{subtitle}\insertsubtitle\par}\vspace{14mm}%
+  {\small\insertauthor\par\color{muted}\insertinstitute\par\insertdate\par}}
+\setbeamertemplate{section in toc}{\makebox[8mm][l]{\color{muted}\inserttocsectionnumber}\inserttocsection\par\vspace{1.2mm}}
+% pembatas bab: daftar isi dengan bab yang sedang dibahas disorot
+\setbeamertemplate{section in toc shaded}{{\color{muted!55}\makebox[8mm][l]{\inserttocsectionnumber}\inserttocsection}\par\vspace{1.2mm}}
+\AtBeginSection[]{{%
+  \setbeamertemplate{section in toc}{{\color{accent}\bfseries\makebox[8mm][l]{\inserttocsectionnumber}\inserttocsection}\par\vspace{1.2mm}}%
+  \begin{frame}{Isi}\tableofcontents[currentsection]\end{frame}}}
+
+\newcommand{\src}[1]{{\par\vspace{1.6mm}\color{muted}\scriptsize #1\par}}
+\newcommand{\key}[1]{\textbf{#1}}
+% tabel pembanding: kepala kolom selalu lima kontroler yang sama, sekaligus legenda grafik di atasnya
+\newcommand{\garis}[1]{\tikz[baseline=-0.55ex]{\draw[line width=1.5pt,#1](0,0)--(3.4mm,0);}\,}
+\newcommand{\kepala}[2]{\begin{tabular}[b]{@{}r@{}}\tikz{\draw[line width=1.6pt,#1](0,0)--(5mm,0);}\\[-0.6mm]#2\end{tabular}}
+\newcommand{\vL}{\hat{\mathbf v}_L}
+\newcommand{\kepalakontroler}{\kepala{cPtesis,densely dashed}{P (tesis)} & \kepala{cP}{P (ditala)} & \kepala{cPV}{P $+\,\vL$} & \kepala{cPID}{PID} & \kepala{cLQR}{LQR} & \kepala{cAPF,densely dotted}{APF} & \kepala{cSMC,dash dot}{SMC}}
+\newcommand{\banding}[1]{{\centering\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{0.96}\input{data/banding_#1}\par}}
+% kartu kontroler: baris yang sama untuk tiap kontroler
+\newcommand{\kartu}[6]{{\footnotesize\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright}p{23mm}>{\raggedright\arraybackslash}p{47mm}@{}}\toprule
+  Data yang dipakai & #1\\ Asal gain & #2\\ Leader melaju tetap & #3\\ Leader berhenti & #4\\ Kelebihan & #5\\ Kelemahan & #6\\\bottomrule\end{tabular}}}
+\newcommand{\dt}[1]{\dot{#1}}
+
+% ---------- gaya TikZ
+\tikzset{
+  >={Stealth[length=2mm]},
+  blk/.style={draw=ink,line width=0.6pt,rounded corners=1.5pt,align=center,inner sep=4pt,minimum height=8mm,font=\scriptsize,fill=white},
+  hot/.style={blk,draw=accent,line width=1.1pt,fill=accent!7},
+  sum/.style={circle,draw=ink,line width=0.6pt,inner sep=0pt,minimum size=4.5mm,font=\scriptsize,fill=white},
+  sig/.style={->,line width=0.6pt},
+  lab/.style={font=\scriptsize,text=ink,inner sep=1.5pt},
+  note/.style={font=\scriptsize,text=muted,align=center,inner sep=1.5pt},
+  drone/.style={circle,inner sep=0pt,minimum size=3.2mm,draw=white,line width=0.8pt},
+  dim/.style={<->,line width=0.4pt,muted},
+}
+% ---------- gaya grafik
+\pgfplotsset{
+  every axis/.append style={
+    axis line style={hair},axis x line*=bottom,axis y line*=left,tick style={draw=none},
+    grid=major,major grid style={hair,line width=0.3pt},
+    tick label style={font=\scriptsize,text=muted},label style={font=\scriptsize,text=ink},
+    title style={font=\scriptsize\bfseries,text=ink,yshift=-1ex},
+    legend style={draw=none,fill=none,font=\scriptsize,text=ink,/tikz/every even column/.append style={column sep=3mm}},
+    legend cell align=left,
+    /pgf/number format/use comma,/pgf/number format/assume math mode=true,/pgf/number format/1000 sep={.}},
+  sPtesis/.style={cPtesis,line width=1.1pt,mark=*,mark size=1.5pt,mark options={fill=cPtesis,draw=white,line width=0.3pt},densely dashed},
+  sP/.style={cP,line width=1.3pt,mark=square*,mark size=1.6pt,mark options={fill=cP,draw=white,line width=0.3pt}},
+  sPID/.style={cPID,line width=1.3pt,mark=triangle*,mark size=2.1pt,mark options={fill=cPID,draw=white,line width=0.3pt}},
+  sLQR/.style={cLQR,line width=1.3pt,mark=*,mark size=1.7pt,mark options={fill=cLQR,draw=white,line width=0.3pt}},
+  sAPF/.style={cAPF,line width=1.1pt,mark=diamond*,mark size=2.2pt,mark options={fill=cAPF,draw=white,line width=0.3pt},densely dotted},
+  sPV/.style={cPV,line width=1.3pt,mark=pentagon*,mark size=1.8pt,mark options={fill=cPV,draw=white,line width=0.3pt}},
+  sSMC/.style={cSMC,line width=1.3pt,mark=triangle*,mark size=2.1pt,mark options={fill=cSMC,draw=white,line width=0.3pt,rotate=180},dash dot},
+  limit/.style={muted,dashed,line width=0.8pt,mark=none},
+}
+\input{data/angka}

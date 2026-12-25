@@ -1,0 +1,24 @@
+% Kompilasi: latexmk -pdf main.tex   (data/ dan figures/film_*.pdf dibuat oleh scripts/)
+\documentclass[aspectratio=169,10pt]{beamer}
+\input{preamble}
+
+\title{Ketahanan Formasi Drone \emph{Leader--Follower}\\terhadap Gangguan ESP-NOW dan Angin}
+\subtitle{Perbandingan kontroler P, PID, LQR, APF, dan SMC melalui simulasi}
+\author{Izma Alhazmi Herdian}
+\institute{Teknik Fisika, Institut Teknologi Bandung}
+\date{25 Desember 2026}
+
+\begin{document}
+\begin{frame}[plain]\titlepage\end{frame}
+\begin{frame}{Isi}\tableofcontents\end{frame}
+\input{sections/1-pendahuluan}
+\input{sections/2-sistem}
+\input{sections/3-dinamika}
+\input{sections/4-espnow}
+\input{sections/5-kontroler}
+\input{sections/6-skenario}
+\input{sections/7-hasil}
+\input{sections/8-penutup}
+\appendix
+\input{sections/9-lampiran}
+\end{document}

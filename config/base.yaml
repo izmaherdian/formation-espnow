@@ -1,0 +1,42 @@
+# Parameter yang SAMA untuk semua kontroler dan semua skenario.
+# Sumber:  [tesis] Argiliana 2025 | [jksu] repo multi-agent-sim | [iieta] DOI 10.18280/jesa.590507
+#          [ublox] lembar data u-blox M10 | [putusan] disepakati saat diskusi
+#          [asumsi] pilihan kerja, boleh diganti lalu jalankan ulang
+
+timing:
+  dt_physics: 0.005          # s, langkah integrasi; diperiksa di tests/test_plant.py
+  control_hz: 50             # Hz, outer loop di ESP32 [tesis]
+  tx_hz: 50                  # Hz, pengiriman ESP-NOW [tesis]
+
+plant:
+  jksu_commit: 6c6f2c67cb070e730d16e6a054bb1421e1338313
+  velocity_integral: true    # [putusan] stabil dan menahan angin, lihat scripts/check_plant.py
+  extra_dead_time: 0.0       # s, waktu tunda murni tambahan; tesis: td 0.22-0.59
+
+formation:
+  side: 1.0                  # m, segitiga sama sisi [tesis]
+  half_angle_deg: 30.0       # follower di belakang leader, +-30 derajat [tesis]
+  altitude: 1.5              # m, tetap [tesis]
+
+leader:
+  speed: 0.3                 # m/s [putusan] di bawah batas follower supaya bisa mengejar
+
+follower:
+  v_max_axis: 0.5            # m/s per sumbu, berlaku untuk semua kontroler [tesis]
+  velocity_filter: 0.2       # s, filter penaksir kecepatan dari posisi yang diterima [asumsi]
+  velocity_timeout: 0.5      # s tanpa paket baru: kecepatan leader dianggap nol [asumsi]
+  prediction_horizon: 0.5    # s, batas prediksi ke depan bila prediksi aktif [asumsi]
+
+failsafe:
+  hover_after: 5.0           # s tanpa paket, setelah itu melayang di tempat [tesis]
+
+sensor:                      # hanya berpengaruh bila gps_std > 0 pada skenario
+  gps_hz: 10                 # [tesis]
+  gps_noise_std: 0.02        # m, noise cepat setelah penyaringan EKF [asumsi]
+  gps_drift_tau: 60.0        # s, waktu korelasi simpangan lambat [asumsi]
+
+criteria:                    # batas "formasi pecah" [tesis, Bab I]
+  side_tol: 0.5              # m
+  angle_tol_deg: 10.0
+  min_hold: 0.5              # s, batas harus dilanggar selama ini [asumsi]
+  min_distance: 0.5          # m, jarak aman = separation boid [tesis]

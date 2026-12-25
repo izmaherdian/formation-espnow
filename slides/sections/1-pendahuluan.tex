@@ -1,0 +1,54 @@
+\section{Pendahuluan}
+\begin{frame}{Pertanyaan: kontroler mana yang paling tahan?}
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (L) at (3.1,0); \coordinate (A) at (1.37,1); \coordinate (B) at (1.37,-1);
+  \draw[muted,dashed,line width=0.7pt] (L)--(A)--(B)--cycle;
+  \draw[->,line width=1pt] (3.35,0)--(4.4,0) node[lab,above,pos=0.55]{0,3 m/s};
+  \node[drone,fill=ink] at (L){}; \node[drone,fill=cP] at (A){}; \node[drone,fill=cP] at (B){};
+  \node[lab,below right=1mm and 0mm] at (L){leader};
+  \node[lab,left=1.5mm] at (A){follower kiri}; \node[lab,left=1.5mm] at (B){follower kanan};
+  \foreach \p in {A,B}{\draw[accent,line width=0.9pt,->,shorten <=2.5mm,shorten >=2.5mm] (L) to[bend right=\ifx\p A22\else-22\fi] (\p);}
+  \node[note,text=accent] at (2.75,1.02){posisi leader\\lewat ESP-NOW};
+  \foreach \y in {-1.75,-1.95}{\draw[->,muted,line width=0.6pt] (4.3,\y)--(3.2,\y);}
+  \node[note] at (2.55,-1.85){angin};
+\end{tikzpicture}
+\vspace{3mm}
+
+{\small\begin{tabular}{@{}lll@{}}
+\toprule
+ & \key{Gangguan komunikasi} & \key{Gangguan lingkungan}\\
+\midrule
+Yang diminta reviewer & bukti ketahanan formasi & bukti ketahanan formasi\\
+Bentuk gangguan & data terlambat, hilang, atau putus & angin konstan dan gust\\
+Di penelitian sebelumnya \cite{argiliana2025} & latency normal diukur & diabaikan\\
+Yang dibandingkan di sini & P, P $+\,\vL$, PID, LQR, APF, SMC & P, P $+\,\vL$, PID, LQR, APF, SMC\\
+Cara menguji & simulasi dinamika nonlinear & simulasi dinamika nonlinear\\
+\bottomrule
+\end{tabular}\par}
+\end{frame}
+
+\begin{frame}{Yang dibandingkan hanya satu bagian; sisanya sama}
+\centering\small
+\begin{tabular}{@{}>{\raggedright}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\toprule
+\key{Dibandingkan} & Kontroler luar follower: P, P $+\,\vL$, PID, LQR, APF, SMC \\
+\midrule
+\key{Dibuat sama} & Dinamika drone, kontrol dalam, lintasan leader, batas kecepatan, isi paket, bilangan acak \\
+\key{Diubah bertahap} & Latency, paket hilang, komunikasi putus, angin, error GPS \\
+\key{Diukur} & Error posisi, bentuk segitiga, jarak terdekat, kehalusan perintah \\
+\key{Di luar lingkup} & Uji terbang, rintangan, aliran udara antar-drone \\
+\bottomrule
+\end{tabular}
+\vspace{4mm}
+
+\parbox{0.92\textwidth}{\small Total \key{\nRuns{} pengujian}: \nCases{} kondisi, tujuh kontroler (P diuji dalam dua versi), \nSeeds{} ulangan acak per kondisi (paket hilang acak \nSeedsAcak, komunikasi sempurna cukup satu).}
+\end{frame}
+
+\begin{frame}{Ringkasan: RMSE semua kontroler di semua kondisi}
+\centering
+{\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.08}\input{data/banding_semua}\par}
+\src{RMSE dalam cm, lintasan lurus (kecuali berhenti mendadak), rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu; pada baris GPS, formasi rusak untuk semua kontroler. Studi simulasi, belum divalidasi dengan data terbang.}
+\vspace{1mm}
+{\small RMSE terendah (termasuk seri): LQR di \key{\terbaikLQR} dari \nKondisi{} kondisi, SMC di \terbaikSMC, P $+\,\vL$ di \terbaikPV, PID di \terbaikPID.\par}
+\end{frame}

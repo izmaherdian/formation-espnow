@@ -1,0 +1,183 @@
+\section{Pembahasan dan kesimpulan}
+\begin{frame}{Yang membuat teliti: kecepatan leader, bukan gain besar}
+\centering\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+ & Gain & Memakai & \multicolumn{3}{c}{RMSE lintasan lurus (cm)} & Error akhir (cm)\\\cmidrule(lr){4-6}\cmidrule(l){7-7}
+ & posisi & $\vL$ & ESP-NOW normal & latency 500 ms & drone lambat & drone lambat\\
+\midrule
+P (tesis) & 0,85 & tidak & \ablNomPt & \ablLatPt & \ablTundaPt & \ablAkhirPt\\
+P (tesis) $+\,\vL$ & 0,85 & \key{ya} & \ablNomPtff & \ablLatPtff & \ablTundaPtff & \ablAkhirPtff\\
+\midrule
+P (ditala) & \kpTala & tidak & \ablNomP & \ablLatP & \ablTundaP & \ablAkhirP\\
+P (ditala) $+\,\vL$ & \kpTala & \key{ya} & \ablNomPff & \ablLatPff & \ablTundaPff & \ablAkhirPff\\
+\midrule
+P $+\,\vL$ (ditala) & \kpPV & \key{ya} & \nomLurusPV & \latLimaPV & \tundaRmsePV & \tundaAkhirPV\\
+LQR & \lqrKe & \key{ya} & \ablNomLQR & \ablLatLQR & \ablTundaLQR & \ablAkhirLQR\\
+\bottomrule
+\end{tabular}
+\src{Gain tidak diubah, tanpa angin; 10 ulangan (P $+\,\vL$ yang ditala: \nSeeds{}). Drone lambat: waktu tunda \tundaDetik{} s. Error akhir yang besar berarti masih berosilasi.}
+\vspace{2mm}
+\parbox{0.9\textwidth}{\centering Pada gain yang sama, menambahkan $\vL$ \key{selalu} menurunkan RMSE. Setelah suku itu ada, penalaan memilih gain yang lebih kecil, dan drone lambat pun tetap tenang.}
+\end{frame}
+
+\begin{frame}{Mengapa APF di sini sama dengan P}
+\begin{columns}[c,onlytextwidth]
+\column{0.42\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.1cm,height=5.0cm,xmin=50,xmax=110,ymin=0,ymax=0.012,xlabel={jarak antar-drone (cm)},ylabel={laju tolakan (m/s)},scaled y ticks=false,ytick={0,0.004,0.008,0.012},yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=3}]
+  \fill[accent!12](axis cs:\dminNormalP,0)rectangle(axis cs:110,0.012);
+  \addplot[cAPF,line width=1.4pt] table[x=d,y=v,col sep=comma]{data/tolakan.csv};
+  \node[lab,align=center]at(axis cs:96.5,0.0075){jarak yang\\terjadi pada\\ESP-NOW normal};
+\end{axis}
+\end{tikzpicture}
+\column{0.56\textwidth}\centering\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \garis{cP}P (ditala) & \garis{cAPF,densely dotted}APF\\
+\midrule
+Gain tarikan ke posisi formasi & \kpTala & \kaTala\\
+Tolakan aktif di bawah jarak & tidak ada & \apfRadius{} cm\\
+Laju tolakan pada jarak 50 cm & 0 & \apfTolak{} cm/s\\
+Jarak terdekat, ESP-NOW normal & \dminNormalP{} cm & \dminNormalAPF{} cm\\
+\midrule
+RMSE lurus, ESP-NOW normal & \nomLurusP{} cm & \nomLurusAPF{} cm\\
+RMSE lurus, latency 500 ms & \latLimaP{} cm & \latLimaAPF{} cm\\
+RMSE lurus, gangguan gabungan & \gabLurusP{} cm & \gabLurusAPF{} cm\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\src{Di semua kondisi tanpa error GPS, RMSE keduanya berbeda paling banyak \bedaApfP{} cm. APF berguna bila ada rintangan atau formasi jauh lebih rapat. Dua hal itu tidak diuji, jadi ini bukan bukti bahwa APF buruk secara umum.}
+\end{frame}
+
+\begin{frame}{Kontroler mana yang dipilih?}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr>{\raggedright}p{28mm}>{\raggedright}p{28mm}>{\raggedright\arraybackslash}p{23mm}@{}}
+\toprule
+ & \multicolumn{4}{c}{RMSE lurus (cm)} & & &\\\cmidrule(lr){2-5}
+ & normal & angin & gabungan & lambat & Kelebihan & Kelemahan & Cocok bila\\
+\midrule
+P (tesis) & \nomLurusPt & \anginPt & \gabLurusPt & \tundaRmsePt & paling sederhana, tenang pada drone lambat & selalu tertinggal jauh & hanya sebagai pembanding\\\addlinespace[0.7mm]
+P (ditala) & \nomLurusP & \anginP & \gabLurusP & \tundaRmseP & error merata, sedikit terpengaruh gust & berosilasi pada drone lambat & respons drone terbukti cepat\\\addlinespace[0.7mm]
+P $+\,\vL$ & \nomLurusPV & \anginPV & \gabLurusPV & \tundaRmsePV & hampir seteliti LQR, hanya satu gain & kurang kuat menahan gust & \key{ingin perubahan paling sedikit}\\\addlinespace[0.7mm]
+PID & \nomLurusPID & \anginPID & \gabLurusPID & \tundaRmsePID & terbaik saat gust di lintasan lurus & paling jauh melewati posisi, berosilasi pada drone lambat & banyak gust, respons drone cepat\\\addlinespace[0.7mm]
+LQR & \nomLurusLQR & \anginLQR & \gabLurusLQR & \tundaRmseLQR & teliti di semua kondisi, tenang pada drone lambat & bukan yang terbaik saat gust & \key{ketelitian paling penting}\\\addlinespace[0.7mm]
+APF & \nomLurusAPF & \anginAPF & \gabLurusAPF & \tundaRmseAPF & menjauhi drone yang terlalu dekat & sama dengan P di skenario ini & ada rintangan atau formasi rapat\\\addlinespace[0.7mm]
+SMC & \nomLurusSMC & \anginSMC & \gabLurusSMC & \tundaRmseSMC & seteliti LQR bila error kecil & lambat pulih, peka terhadap penalaan & batas dorongan ditala khusus\\
+\bottomrule
+\end{tabular}
+\src{Angin: konstan 8 m/s. Gabungan: latency 100 ms, paket hilang 30\%, dan gust. Lambat: waktu tunda drone \tundaDetik{} s, gain tidak ditala ulang. Untuk latency di atas 200 ms, prediksi bisa ditambahkan pada semua kontroler.}
+\end{frame}
+
+\begin{frame}{Keterbatasan}
+\centering\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright}p{24mm}>{\raggedright}p{32mm}>{\raggedright}p{32mm}>{\raggedright\arraybackslash}p{40mm}@{}}
+\toprule
+Hal & Di simulasi & Di drone tesis & Akibat pada kesimpulan\\
+\midrule
+Validasi & belum memakai data terbang & sudah diterbangkan & angka error bukan perkiraan error drone asli\\\addlinespace
+Massa & \SI{1.2}{kg} & \SI{276}{g} & lebih peka angin; hasil angin bisa berubah\\\addlinespace
+Waktu tunda respons & 0 s; diuji terpisah di lintasan lurus tanpa angin & 0,22--0,59 s & gain besar bisa berosilasi\\\addlinespace
+Angin & seragam untuk semua drone & bisa berbeda, ditambah aliran baling-baling & error akibat angin bisa lebih besar\\\addlinespace
+Latency dan paket hilang besar & nilai uji & belum diukur & menunjukkan batas, bukan kejadian sehari-hari\\\addlinespace
+Penalaan & kondisi ringan sampai sedang & belum ditala ulang & ketahanan SMC terhadap error besar bisa lain\\\addlinespace
+Formasi & 1 m, \SI{0.3}{m/s}, tanpa rintangan & bisa beragam & kelebihan APF belum teruji\\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Mengapa follower tertinggal? Ada dua sebab yang berbeda}
+\centering
+\begin{tikzpicture}[x=1.95mm,y=10mm]
+  \draw[->,muted,line width=0.6pt](-4,0)--(60,0) node[lab,below left=1mm and 0mm]{arah terbang};
+  \fill[cPtesis](0,0)circle(4.5pt); \node[lab,above=2.5mm,align=center]at(0,0){posisi formasi yang\\benar-benar dicapai};
+  \draw[ink,line width=1pt,fill=white](\akarKontroler,0)circle(4.5pt); \node[lab,above=2.5mm,align=center]at(\akarKontroler-3,0){tujuan menurut data\\yang diterima follower};
+  \fill[ink](\akarTotal,0)circle(4.5pt); \node[lab,above=2.5mm,align=center]at(\akarTotal+3,0){tujuan sebenarnya,\\mengikuti leader sekarang};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},accent,line width=0.9pt](0.3,-0.3)--(\akarKontroler-0.3,-0.3) node[midway,below=2.5mm,font=\footnotesize,text=accent]{\key{sebab 1: kontroler}, \akarKontrolerCm{} cm};
+  \draw[decorate,decoration={brace,mirror,amplitude=5pt},bad,line width=0.9pt](\akarKontroler+0.3,-0.3)--(\akarTotal-0.3,-0.3) node[midway,below=2.5mm,font=\footnotesize,text=bad]{\key{sebab 2: ESP-NOW}, \akarDataCm{} cm};
+\end{tikzpicture}
+\vspace{2mm}
+
+{\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l>{\raggedright}p{50mm}>{\raggedright\arraybackslash}p{50mm}@{}}
+\toprule
+ & \textcolor{accent}{\key{Sebab 1: kontroler}} & \textcolor{bad}{\key{Sebab 2: ESP-NOW}}\\
+\midrule
+Yang terjadi & follower baru melaju setelah tertinggal & follower mengejar posisi leader yang sudah lewat\\
+Besarnya & kecepatan leader dibagi gain & kecepatan leader dikali umur data\\
+Contoh & 30 cm/s $\div$ 0,85 $=$ 35 cm & 30 cm/s $\times$ 0,5 s $=$ 15 cm\\
+Cara mengurangi & kontroler memakai kecepatan leader & posisi terakhir digeser sesuai kecepatan leader (prediksi)\\
+RMSE setelah dikurangi & \ablNomPt{} $\to$ \ablNomPtff{} cm (P tesis) & \latLimaLQR{} $\to$ \predLimaLQR{} cm (LQR)\\
+\bottomrule
+\end{tabular}\par}
+\src{Gambar sesuai skala: P (tesis), latency 500 ms, leader melaju tetap 30 cm/s; total tertinggal \akarTotalCm{} cm. Akar keduanya sama: tujuan follower terus bergerak. Kiri: ESP-NOW normal. Kanan: latency 500 ms.}
+\end{frame}
+
+\begin{frame}{Sebab 1: kontroler perlu tahu seberapa cepat leader melaju}
+\centering\footnotesize\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright}p{47mm}>{\raggedright\arraybackslash}p{47mm}@{}}
+\toprule
+ & Hanya memakai posisi leader & \key{Memakai posisi dan kecepatan leader}\\
+\midrule
+Seperti mobil yang & baru menginjak gas setelah tertinggal & melihat laju mobil depan, lalu menyamakannya\\
+Perintah kecepatan & gain $\times$ error & kecepatan leader $+$ gain $\times$ error\\
+Agar melaju 30 cm/s & error \key{harus} 35 cm (gain 0,85) & error boleh \key{nol}\\
+Kontroler & P, APF & P $+\,\vL$, LQR, SMC\\
+\midrule
+RMSE dengan gain 0,85 & \ablNomPt{} cm & \key{\ablNomPtff{} cm}\\
+RMSE dengan gain \kpTala & \ablNomP{} cm & \key{\ablNomPff{} cm}\\
+\bottomrule
+\end{tabular}
+\vspace{3mm}
+
+\parbox{0.92\textwidth}{\centering\small Yang penting: kontroler \key{tahu} kecepatan leader, bukan leader terbang cepat.\\Isi paket ESP-NOW tidak berubah: kecepatan dihitung dari posisi yang diterima berurutan.}
+\src{Lintasan lurus, ESP-NOW normal, 10 ulangan. PID tidak memakai kecepatan leader. Integralnya menghapus ketertinggalan perlahan (RMSE \nomLurusPID{} cm), tetapi membuatnya paling jauh melewati posisi saat leader berhenti.}
+\end{frame}
+
+\begin{frame}{Sebab 2: ESP-NOW baru merusak bila datanya sudah lama}
+\centering\footnotesize\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr>{\raggedright\arraybackslash}p{52mm}@{}}
+\toprule
+ & Umur data & Leader sudah & RMSE & \\
+Komunikasi & (ms) & bergeser (cm) & bertambah (cm) & Mengapa\\
+\midrule
+\input{data/baris_umur}
+\end{tabular}
+\vspace{3mm}
+
+\parbox{0.92\textwidth}{\centering\small Follower hanya tahu posisi leader dari paket terakhir. \\\key{Makin lama umur paket itu, makin jauh leader sudah bergeser.}\\Prediksi membantu saat latency, tetapi hampir tidak membantu saat putus 3 s.}
+\src{Leader melaju 30 cm/s, lintasan lurus, \nSeeds{} ulangan. Umur data dan pergeseran: rata-rata, kecuali putus 3 s (nilai terbesar). RMSE bertambah: terhadap komunikasi sempurna, terkecil sampai terbesar di antara tujuh kontroler. Pada putus 3 s, yang terbesar adalah SMC.}
+\end{frame}
+
+\begin{frame}{Kesimpulan}
+\centering\footnotesize\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright}p{41mm}>{\raggedright}p{47mm}>{\raggedright\arraybackslash}p{46mm}@{}}
+\toprule
+Pertanyaan & Jawaban & Bukti (RMSE, lintasan lurus)\\
+\midrule
+Apa yang paling menentukan pada kontroler? & \key{Dipakai atau tidaknya kecepatan leader} & P (tesis): \ablNomPt{} cm menjadi \ablNomPtff{} cm\\\addlinespace
+Apakah ESP-NOW normal mengganggu? & \key{Hampir tidak} & bertambah kurang dari 1 cm\\\addlinespace
+Kapan ESP-NOW mengganggu? & \key{Saat datanya lama}: latency ratusan ms atau putus beberapa detik & latency 500 ms: bertambah \umurLimaMin--\umurLimaMaks{} cm\\\addlinespace
+Apakah angin mengganggu? & \key{Gust lebih mengganggu} daripada angin konstan, kecuali untuk SMC & LQR: normal \nomLurusLQR, konstan \anginLQR, gust \gustLurusLQR{} cm\\\addlinespace
+Kontroler mana yang disarankan? & \key{LQR} paling konsisten; \key{P $+\,\vL$} paling mudah dipasang & normal: LQR \nomLurusLQR, P $+\,\vL$ \nomLurusPV{} cm; gabungan: \gabLurusLQR{} dan \gabLurusPV{} cm\\\addlinespace
+Apa yang tidak bisa diatasi kontroler? & \key{Komunikasi putus lama dan error GPS} & terbaik pun \putusMin{} cm (putus 3 s) dan \gpsMin{} cm (GPS 25 cm)\\
+\bottomrule
+\end{tabular}
+\src{Studi simulasi, belum divalidasi dengan data terbang. Angin konstan: 8 m/s. Gabungan: latency 100 ms, paket hilang 30\%, dan gust. Angka lengkap semua kontroler ada di lampiran.}
+\end{frame}
+
+\begin{frame}{Langkah berikutnya}
+\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Langkah & Untuk apa & Yang dibutuhkan\\
+\midrule
+Cocokkan skenario dan daftar kontroler & balasan reviewer & komentar asli reviewer\\\addlinespace
+Pilih 3--4 grafik utama & balasan reviewer & kesepakatan isi paper\\\addlinespace
+Cocokkan respons drone, latency, dan paket hilang & model mendekati drone asli & log ArduPilot dan ESP32\\\addlinespace
+Ganti massa dan waktu tunda, lalu tala ulang & gain yang aman & data drone tesis\\\addlinespace
+Tala ulang dengan error besar ikut diuji & SMC yang cepat pulih & kondisi tala baru untuk semua kontroler\\\addlinespace
+Terbang singkat: P dengan dan tanpa $\vL$ & bukti di drone asli & satu suku baru di kode ESP32\\
+\bottomrule
+\end{tabular}
+\end{frame}

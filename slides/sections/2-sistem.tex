@@ -1,0 +1,106 @@
+\section{Sistem}
+\begin{frame}{Arsitektur: follower hanya tahu yang dikirim lewat ESP-NOW}
+\centering
+\begin{tikzpicture}[node distance=5mm and 7mm]
+  \node[blk] (traj) {Lintasan\\acuan};
+  \node[blk,right=of traj] (lc) {Kontrol leader\\cascaded PID (tetap)};
+  \node[blk,right=of lc] (ld) {Drone leader\\nonlinear 6-DoF};
+  \node[blk,below=13mm of ld,fill=wash] (ch) {Kanal ESP-NOW\\latency, hilang, putus};
+  \node[blk,left=of ch] (tr) {Data terakhir\\+ taksiran kecepatan};
+  \node[hot,left=of tr] (fc) {\key{Kontroler follower}\\yang dibandingkan};
+  \node[blk,below=13mm of fc] (il) {Kontrol dalam\\(sama untuk semua)};
+  \node[blk,right=of il] (fd) {Drone follower\\nonlinear 6-DoF};
+  \node[blk,right=of fd,fill=wash] (m) {Metrik\\posisi sebenarnya};
+  \draw[sig] (traj)--(lc); \draw[sig] (lc)--(ld);
+  \draw[sig] (ld)--node[lab,right]{posisi, 50 Hz}(ch); \draw[sig] (ch)--(tr); \draw[sig] (tr)--(fc);
+  \draw[sig] (fc)--node[lab,right,align=left]{perintah\\kecepatan}(il); \draw[sig] (il)--(fd); \draw[sig] (fd)--(m);
+  \draw[sig] (ld.east)-- ++(6mm,0) |- (m.east);
+  \draw[sig] (fd.south)-- ++(0,-4mm) -| ([xshift=-5mm]fc.west) |- (fc.west);
+  \node[note,below=4.5mm of fd,xshift=-20mm] {posisi dan kecepatan sendiri};
+  \node[note,above=3mm of ld] (w1) {angin}; \draw[->,muted] (w1)--(ld);
+  \node[note,above=3mm of fd] (w2) {angin}; \draw[->,muted] (w2)--(fd);
+\end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Bentuk formasi: segitiga sama sisi 1 meter}
+\begin{columns}[c,onlytextwidth]
+\column{0.47\textwidth}\centering
+\begin{tikzpicture}[scale=3.0]
+  \coordinate (L) at (0,0); \coordinate (A) at (-0.866,0.5); \coordinate (B) at (-0.866,-0.5); \coordinate (S) at (-1,0);
+  \draw[muted,dashed] (L)--(-0.866,0);
+  \draw[cP,line width=1.1pt] (L)--(A)--(B)--cycle;
+  \pic[draw=muted,angle radius=11mm,"\scriptsize 30°",angle eccentricity=1.28]{angle=A--L--S};
+  \pic[draw=muted,angle radius=11mm,"\scriptsize 30°",angle eccentricity=1.28]{angle=S--L--B};
+  \node[lab,above right=-0.5mm] at ($(L)!0.45!(A)$){1 m}; \node[lab,left] at (-0.866,0){1 m};
+  \node[drone,fill=ink,minimum size=4mm] at (L){}; \node[drone,fill=cP,minimum size=4mm] at (A){}; \node[drone,fill=cP,minimum size=4mm] at (B){};
+  \node[lab,right=2.5mm] at (L){leader $\mathbf p_L$}; \node[lab,above=2.5mm] at (A){follower 1 (kiri)}; \node[lab,below=2.5mm] at (B){follower 2 (kanan)};
+  \draw[->,line width=0.7pt] (0.15,-0.55)--(0.5,-0.55) node[lab,right]{utara}; \draw[->,line width=0.7pt] (0.15,-0.55)--(0.15,-0.85) node[lab,below]{timur};
+\end{tikzpicture}
+\column{0.51\textwidth}\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright}p{24mm}ll@{}}
+\toprule
+ & Follower 1 (kiri) & Follower 2 (kanan)\\
+\midrule
+Offset utara & $-$0,87 m & $-$0,87 m\\
+Offset timur & $-$0,50 m & $+$0,50 m\\
+Posisi yang diinginkan & $\mathbf p_1^{*}=\mathbf p_L+\mathbf d_1$ & $\mathbf p_2^{*}=\mathbf p_L+\mathbf d_2$\\
+Error yang dilihat kontroler & $\hat{\mathbf p}_L+\mathbf d_1-\mathbf p_1$ & $\hat{\mathbf p}_L+\mathbf d_2-\mathbf p_2$\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\src{$\mathbf d_i$: offset, $\cos\ang{30}=0{,}87$ dan $\sin\ang{30}=0{,}5$. $\hat{\mathbf p}_L$: posisi leader menurut data yang diterima, jadi bisa terlambat. Geometri dan ketinggian tetap 1,5 m mengikuti \cite{argiliana2025}. Offset tidak ikut berputar saat leader berbelok.}
+\end{frame}
+
+\begin{frame}{Leader dan follower hanya berbeda di lapisan terluar}
+\centering
+\begin{tikzpicture}[node distance=3.5mm]
+  \node[blk,minimum width=24mm] (a1){Lintasan acuan}; \node[blk,right=of a1,minimum width=24mm](a2){P posisi (JKSU)};
+  \node[blk,below=14mm of a1,minimum width=24mm](b1){Data ESP-NOW\\+ offset $\mathbf d_i$}; \node[hot,right=of b1,minimum width=24mm](b2){\key{Kontroler yang}\\\key{dibandingkan}};
+  \node[blk,right=12mm of $(a2.east)!0.5!(b2.east)$](v){PID\\kecepatan}; \node[blk,right=of v](t){P\\sikap}; \node[blk,right=of t](r){PD laju\\sudut}; \node[blk,right=of r](m){Motor};
+  \node[lab,left=2mm of a1]{\key{Leader}}; \node[lab,left=2mm of b1]{\key{Follower}};
+  \draw[sig](a1)--(a2); \draw[sig](b1)--(b2); \draw[sig](a2.east)-|([xshift=-5mm]v.west)|-([yshift=1mm]v.west); \draw[sig](b2.east)-|([xshift=-5mm]v.west)|-([yshift=-1mm]v.west);
+  \draw[sig](v)--(t); \draw[sig](t)--(r); \draw[sig](r)--(m);
+  \begin{scope}[on background layer]\node[fit=(v)(t)(r)(m),fill=wash,inner sep=2mm,rounded corners=2pt](box){};\end{scope}
+  \node[note,above=0.5mm of box]{kontrol dalam JKSU, sama untuk semua drone};
+\end{tikzpicture}
+\vspace{4mm}
+
+{\small\begin{tabular}{@{}lll@{}}
+\toprule
+ & \key{Leader} & \key{Follower}\\
+\midrule
+Posisi acuan & lintasan yang ditentukan & posisi leader dari ESP-NOW + offset\\
+Kontrol luar & P posisi, tetap & P, P $+\,\vL$, PID, LQR, APF, atau SMC\\
+Kontrol dalam & JKSU & JKSU, sama\\
+Terkena gangguan ESP-NOW & tidak & ya\\
+Terkena angin & ya & ya, angin yang sama\\
+Pada eksperimen & pilot dengan remote & ESP32\\
+\bottomrule
+\end{tabular}\par}
+\src{Kontrol dalam: \cite{herdian2026,bobzwik}. Integral kecepatan diaktifkan.}
+\end{frame}
+
+\begin{frame}{Satu putaran simulasi: 20 ms kontrol, 5 ms dinamika}
+\centering
+\begin{tikzpicture}[node distance=4.5mm]
+  \node[blk,text width=21mm](a){\key{1. Kirim}\\tiap drone mengukur posisi, lalu mengirim paket};
+  \node[blk,text width=21mm,right=of a](b){\key{2. Terima}\\ambil paket terbaru yang sudah sampai};
+  \node[hot,text width=21mm,right=of b](c){\key{3. Kontrol}\\hitung perintah, batasi 0,5 m/s};
+  \node[blk,text width=24mm,right=of c](d){\key{4. Dinamika}\\4 langkah RK4 $\times$ 5 ms, termasuk angin};
+  \node[blk,text width=17mm,right=of d](e){\key{5. Catat}\\posisi\\sebenarnya};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[sig](\x)--(\y);}
+  \draw[sig](e.south)-- ++(0,-5mm)-| node[note,pos=0.25,below]{ulangi 50 kali per detik}(a.south);
+\end{tikzpicture}
+\vspace{3mm}
+
+{\small\begin{tabular}{@{}llll@{}}
+\toprule
+Lama tanpa paket baru & Posisi leader yang dipakai & Kecepatan leader & Perintah\\
+\midrule
+sampai 0,5 s & yang terakhir diterima & taksiran terakhir & dari kontroler\\
+0,5 sampai 5 s & yang terakhir diterima & dianggap nol & dari kontroler\\
+di atas 5 s & tidak dipakai & tidak dipakai & melayang di tempat\\
+\bottomrule
+\end{tabular}\par}
+\src{Aturan ini sama untuk semua kontroler. Bilangan acak hanya bergantung pada nomor ulangan, jadi semuanya menerima latency, paket hilang, dan gust yang sama.}
+\end{frame}

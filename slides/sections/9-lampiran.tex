@@ -1,0 +1,78 @@
+\section*{Lampiran}
+\begin{frame}{Lampiran: apa saja yang diverifikasi}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
+\toprule
+Bagian & Pemeriksaan \\
+\midrule
+Dinamika & Sama dengan kode asli \cite{herdian2026} sampai $10^{-8}$ (posisi, sikap, kecepatan), dengan dan tanpa angin; langkah 5 ms dan 2,5 ms memberi lintasan yang sama ($<\SI{5}{mm}$) \\
+Kanal & Rata-rata dan sebaran latency, bagian paket hilang, serta panjang kelompok sesuai setelan; paket yang tersusul dibuang \\
+Kontroler & Gain LQR paling murah di antara gain di sekitarnya; APF tanpa tolakan sama dengan P; SMC memenuhi rumus luncurnya; integral berhenti saat perintah jenuh \\
+Fisika & Ketertinggalan P sesuai teori $v/k_p$; latency menambah $v\,\tau$ \\
+Penalaan & Konvergen ($<1\%$ di dua putaran terakhir) dan serupa dari dua titik awal \\
+Pengujian & Ulangan yang sama memberi hasil yang sama; tidak ada nilai rusak \\
+Slide & Semua angka hasil dibuat otomatis dari berkas hasil simulasi \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Lampiran: parameter simulasi}
+\centering\scriptsize
+\begin{tabular}{@{}lll@{\hspace{8mm}}lll@{}}
+\toprule
+Parameter & Nilai & Sumber & Parameter & Nilai & Sumber\\
+\midrule
+Massa & \SI{1.2}{kg} & \cite{herdian2026} & Laju kontrol dan kirim & \SI{50}{Hz} & tesis\\
+Inersia $J_x,J_y$ & \SI{0.0123}{kg.m^2} & \cite{herdian2026} & Batas kecepatan & \SI{0.5}{m/s} per sumbu & tesis\\
+Inersia $J_z$ & \SI{0.0224}{kg.m^2} & \cite{herdian2026} & Kecepatan leader & \SI{0.3}{m/s} & pilihan\\
+Hambatan $C_d$ & 0,1 & \cite{herdian2026} & Filter kecepatan leader & \SI{0.2}{s} & asumsi\\
+Gain posisi leader & 1,5 & \cite{herdian2026} & Batas data basi & \SI{0.5}{s} & asumsi\\
+Gain kecepatan P/I/D & 5\,(4)\,/\,5\,/\,0,5 & \cite{herdian2026} & Batas prediksi & \SI{0.5}{s} & asumsi\\
+Gain sikap & 8 & \cite{herdian2026} & Filter turunan PID & \SI{0.1}{s} & asumsi\\
+Gain laju sudut P/D & 1,5\,/\,0,04 & \cite{herdian2026} & Noise cepat GPS & \SI{2}{cm} & asumsi\\
+Langkah integrasi & \SI{5}{ms} & diperiksa & Waktu korelasi GPS & \SI{60}{s} & asumsi\\
+\bottomrule
+\end{tabular}
+\src{Gain kecepatan sumbu vertikal ditulis dalam kurung. Berkas lengkap: \texttt{config/}.}
+\end{frame}
+
+\begin{frame}{Lampiran: angka semua kontroler}
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lrrrrrrr>{\raggedright\arraybackslash}p{47mm}@{}}
+\toprule
+RMSE (cm) & \multicolumn{1}{c}{P tesis} & \multicolumn{1}{c}{P} & \multicolumn{1}{c}{P $+\,\vL$} & \multicolumn{1}{c}{PID} & \multicolumn{1}{c}{LQR} & \multicolumn{1}{c}{APF} & \multicolumn{1}{c}{SMC} & Artinya\\
+\midrule
+\input{data/baris_kesimpulan}
+\end{tabular}
+\src{Lintasan lurus. Tebal: terbaik di baris itu. Drone lambat: waktu tunda \tundaDetik{} s, ditala ulang.}
+\end{frame}
+
+\begin{frame}{Lampiran: animasi hasil simulasi}
+\centering\scriptsize
+\input{data/tabel_gif}
+\src{Lokasi: \texttt{results/gifs/}. Ulangan yang ditampilkan adalah yang RMSE-nya paling dekat median, bukan yang terbaik.}
+\end{frame}
+
+\begin{frame}{Lampiran: menjalankan ulang}
+\small
+\begin{tabular}{@{}ll@{}}
+\texttt{python3 scripts/check\_plant.py} & respons kecepatan dan pengaruh integral\\
+\texttt{python3 scripts/tune.py} & menala semua kontroler\\
+\texttt{python3 scripts/run\_all.py} & menjalankan \nRuns{} pengujian\\
+\texttt{python3 scripts/ablation.py} & uji asal keunggulan LQR\\
+\texttt{python3 scripts/sensitivity.py} & pengaruh waktu tunda respons drone\\
+\texttt{python3 scripts/retune\_delay.py} & menala ulang dengan waktu tunda itu\\
+\texttt{python3 scripts/smc\_limit.py} & membandingkan dua hasil penalaan SMC\\
+\texttt{python3 scripts/data\_age.py} & umur data dan pembagian error\\
+\texttt{python3 scripts/make\_gifs.py} & membuat animasi dan potongan frame\\
+\texttt{python3 scripts/export\_slides.py} & memperbarui angka dan grafik slide\\
+\texttt{python3 scripts/verify.py} & memeriksa semuanya\\
+\end{tabular}
+
+\vspace{4mm}
+Asumsi bisa diganti di \texttt{config/base.yaml} dan \texttt{config/scenarios.yaml}, lalu urutan di atas dijalankan lagi.
+\end{frame}
+
+\begin{frame}{Referensi}
+\printbibliography[heading=none]
+\end{frame}

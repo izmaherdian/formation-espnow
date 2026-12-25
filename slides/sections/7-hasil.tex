@@ -1,0 +1,202 @@
+\section{Hasil}
+% grafik garis sweep: #1 berkas, #2 label sumbu x, #3 judul, #4 opsi tambahan
+\newcommand{\sweepplot}[4]{%
+  \nextgroupplot[title={#3},xlabel={#2},#4]
+  \foreach \c/\s in {Ptesis/sPtesis,P/sP,PV/sPV,PID/sPID,LQR/sLQR,APF/sAPF,SMC/sSMC}{%
+    \edef\tmp{\noexpand\addplot[\s,error bars/.cd,y dir=both,y explicit,error bar style={solid,line width=0.5pt},error mark=none] table[x=x,y=\c,y error=\c ci,col sep=comma]{data/#1.csv};}\tmp}}
+\newcommand{\barplot}[4]{%  #1 berkas, #2 label y, #3 opsi, #4 lebar batang
+\begin{axis}[ybar=0.6pt,bar width=#4,ymin=0,xtick=data,xticklabels from table={data/#1.csv}{label},table/col sep=comma,
+  enlarge x limits=0.22,ylabel={#2},major x grid style={draw=none},xmajorgrids=false,#3]
+  \foreach \c/\k in {Ptesis/cPtesis,P/cP,PV/cPV,PID/cPID,LQR/cLQR,APF/cAPF,SMC/cSMC}{%
+    \edef\tmp{\noexpand\addplot[draw=none,fill=\k,error bars/.cd,y dir=both,y explicit,error bar style={ink,line width=0.4pt},error mark options={rotate=90,mark size=1pt,ink}] table[x=i,y=\c,y error=\c ci,col sep=comma]{data/#1.csv};}\tmp}
+\end{axis}}
+\newcommand{\timeplot}[2]{%  #1 berkas, #2 opsi
+\begin{axis}[xlabel={waktu sejak leader bergerak (s)},ylabel={error terbesar (cm)},ymin=0,#2]
+  \addplot[cPtesis,densely dashed,line width=1.1pt] table[x=t,y=Ptesis,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cP,line width=1.4pt] table[x=t,y=P,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cPV,line width=1.4pt] table[x=t,y=PV,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cPID,line width=1.4pt] table[x=t,y=PID,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cLQR,line width=1.4pt] table[x=t,y=LQR,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cSMC,dash dot,line width=1.3pt] table[x=t,y=SMC,col sep=comma]{data/waktu_#1.csv};
+  \addplot[cAPF,densely dotted,line width=1.2pt] table[x=t,y=APF,col sep=comma]{data/waktu_#1.csv};
+\end{axis}}
+
+\begin{frame}{ESP-NOW normal: yang memakai kecepatan leader paling teliti}
+\vspace{1mm}
+\banding{normal}
+\src{Rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Sempurna: tanpa latency dan paket hilang; normal: ESP-NOW normal. Empat baris terakhir: lintasan lurus, ESP-NOW normal.}
+\vspace{1mm}
+{\centering\small Selisih ESP-NOW normal dan komunikasi sempurna \key{di bawah 1 cm} untuk semua kontroler.\par}
+\end{frame}
+
+\begin{frame}{Error dari waktu ke waktu, lintasan lurus}
+\centering
+\begin{tikzpicture}\timeplot{nominal_lurus}{width=13.4cm,height=4.2cm,xmin=0,xmax=33,ymax=40}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{waktu}
+\src{Dari ulangan yang digambar, ESP-NOW normal. Tebal: terbaik di baris itu. PID keluar batas sudut hanya sesaat. Animasi: \texttt{nominal\_lurus.gif}.}
+\end{frame}
+
+\begin{frame}{Latency: semua memburuk dengan laju serupa}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.85cm,ymin=0]
+  \sweepplot{latency_straight_rmse}{latency (ms)}{RMSE, lintasan lurus (cm)}{xmin=-20,xmax=1030,ymax=60}
+  \sweepplot{latency_straight_in_spec}{latency (ms)}{Waktu dalam batas (\%)}{xmin=-20,xmax=1030,ymax=105}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{latency}
+\src{Tabel: latency 500 ms, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu.}
+\end{frame}
+
+\begin{frame}{Posisi formasi saat latency 500 ms}
+\centering
+\includegraphics[width=0.9\textwidth]{figures/film_latency.pdf}
+
+\vspace{1mm}
+{\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright}p{23mm}>{\raggedright}p{18mm}>{\raggedright}p{22mm}>{\raggedright}p{23mm}>{\raggedright\arraybackslash}p{29mm}@{}}
+\toprule
+Di gambar & baris & bulat hitam & $\times$ & putus-putus & angka\\
+\midrule
+Arti & waktu sejak leader bergerak & leader sebenarnya & leader menurut follower & formasi yang diinginkan & error terbesar; merah: di luar batas\\
+\bottomrule
+\end{tabular}\par}
+\src{Utara ke kanan. Leader menurut follower tertinggal 15 cm. Animasi: \texttt{latency.gif}.}
+\end{frame}
+
+\begin{frame}{Paket hilang: hampir tidak terasa sampai 60\%}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.85cm,ymin=0]
+  \sweepplot{loss_random_straight_rmse}{paket hilang (\%)}{Acak: RMSE, lintasan lurus (cm)}{xmin=-2,xmax=93,ymax=42}
+  \sweepplot{loss_burst_straight_rmse}{paket hilang (\%)}{Berkelompok: RMSE, lintasan lurus (cm)}{xmin=-2,xmax=93,ymax=42}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{hilang}
+\src{Tabel: paket hilang 60\% berkelompok, lintasan lurus, rata-rata \nSeeds{} ulangan (grafik acak: \nSeedsAcak). Tebal: terbaik. Animasi: \texttt{loss.gif}.}
+\end{frame}
+
+\begin{frame}{Komunikasi putus 3 detik: tidak ada kontroler yang menolong}
+\centering
+\begin{tikzpicture}\timeplot{outage}{width=13.4cm,height=4.2cm,xmin=8,xmax=24,ymax=110}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{putus}
+\src{Selama putus, leader melaju \SI{90}{cm} lebih jauh. Tabel: putus 3 s, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Animasi: \texttt{outage.gif}.}
+\end{frame}
+
+\begin{frame}{Leader berhenti mendadak: PID paling jauh melewati posisi}
+\centering
+\begin{tikzpicture}\timeplot{sudden_stop}{width=13.4cm,height=3.8cm,xmin=0,xmax=19,ymax=40}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{berhenti}
+\src{$^*$Dari ulangan yang digambar. Tabel: berhenti mendadak, ESP-NOW normal, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Animasi: \texttt{sudden\_stop.gif}.}
+\end{frame}
+
+\begin{frame}{Angin konstan: semua tertahan, kecuali SMC yang lambat pulih}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.85cm,ymin=0]
+  \sweepplot{wind_straight_rmse}{angin konstan (m/s)}{RMSE, lintasan lurus (cm)}{xmin=0.6,xmax=8.4,ymax=40}
+  \sweepplot{wind_straight_in_spec}{angin konstan (m/s)}{Waktu dalam batas (\%)}{xmin=0.6,xmax=8.4,ymax=105}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{angin}
+\src{Tabel: angin 8 m/s, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Angin mulai saat drone melayang; SMC belum pulih ketika leader mulai jalan. Animasi: \texttt{wind.gif}.}
+\end{frame}
+
+\begin{frame}{Gust: PID terbaik di lintasan lurus, LQR dan SMC di persegi}
+\centering
+\begin{tikzpicture}
+\barplot{bar_gust}{}{width=7.0cm,height=3.95cm,title={RMSE (cm)},ymax=40,enlarge x limits=0.5}{5.2pt}
+\begin{scope}[xshift=7.4cm]\barplot{bar_gust_spec}{}{width=7.0cm,height=3.95cm,title={Waktu dalam batas (\%)},ymax=105,enlarge x limits=0.5}{5.2pt}\end{scope}
+\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{gust}
+\src{Tabel: gust 2--4 m/s, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Animasi: \texttt{gust.gif}.}
+\end{frame}
+
+\begin{frame}{Gangguan gabungan: keunggulan kecepatan leader menyusut}
+\centering
+\begin{tikzpicture}
+\barplot{bar_combined}{}{width=7.0cm,height=3.95cm,title={RMSE (cm)},ymax=40}{5.2pt}
+\begin{scope}[xshift=7.4cm]\barplot{bar_combined_spec}{}{width=7.0cm,height=3.95cm,title={Waktu dalam batas (\%)},ymax=105}{5.2pt}\end{scope}
+\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{gabungan}
+\src{Tabel: latency 100 ms, paket hilang 30\% berkelompok, dan gust, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik di baris itu. Animasi: \texttt{combined.gif}.}
+\end{frame}
+
+\begin{frame}{Error GPS lebih menentukan daripada pilihan kontroler}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.85cm,ymin=0]
+  \sweepplot{gps_straight_rmse}{error GPS per sumbu (m)}{RMSE sebenarnya, lintasan lurus (cm)}{xmin=0.15,xmax=1.35,ymax=300}
+  \sweepplot{gps_straight_in_spec}{error GPS per sumbu (m)}{Waktu dalam batas (\%)}{xmin=0.15,xmax=1.35,ymax=105}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{gps}
+\src{Tabel: error GPS 25 cm per sumbu, lintasan lurus, rata-rata \nSeeds{} ulangan. Tebal: terbaik. Error tiap drone dianggap tidak berhubungan (kasus terburuk). Pada 1,27 m, SMC \gpsBesarSMC{} cm dan yang lain minimal \gpsBesarMin{} cm; formasi tetap rusak pada semuanya.}
+\end{frame}
+
+\begin{frame}{Prediksi memotong pengaruh latency, dengan satu risiko}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.85cm,ymin=0]
+  \sweepplot{latency_straight_rmse}{latency (ms)}{Tanpa prediksi: RMSE (cm)}{xmin=-20,xmax=1030,ymax=60}
+  \sweepplot{predict_latency_straight_rmse}{latency (ms)}{Dengan prediksi: RMSE (cm)}{xmin=-20,xmax=1030,ymax=60}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{prediksi}
+\src{Tabel: latency 500 ms; RMSE di lintasan lurus, jarak terdekat saat berhenti mendadak (batas aman 50 cm). Tebal: terbaik di baris itu. Animasi: \texttt{prediksi.gif}.}
+\end{frame}
+
+\begin{frame}{SMC: dua hasil penalaan setara, ketahanannya berbeda jauh}
+\begin{columns}[c,onlytextwidth]
+\column{0.5\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.2cm,height=5.4cm,xmin=0,xmax=33,ymin=0,ymax=80,xlabel={waktu sejak leader bergerak (s)},ylabel={error terbesar (cm)},title={Angin konstan 8 m/s, lintasan lurus},legend pos=north east]
+  \addplot[cSMC,line width=1.6pt] table[x=t,y=menang,col sep=comma]{data/waktu_smc.csv}; \addlegendentry{SMC dipakai}
+  \addplot[cSMC,densely dashed,line width=1.3pt] table[x=t,y=kedua,col sep=comma]{data/waktu_smc.csv}; \addlegendentry{SMC pembanding}
+  \addplot[cLQR,line width=1.3pt] table[x=t,y=LQR,col sep=comma]{data/waktu_smc.csv}; \addlegendentry{LQR}
+\end{axis}
+\end{tikzpicture}
+\column{0.48\textwidth}\centering\scriptsize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.2}
+\input{data/tabel_smc}
+\end{columns}
+\src{Keduanya keluar dari penalaan yang sama, dari dua titik awal; yang dipakai adalah yang biayanya terendah. Batas dorongan kecil menahan lompatan GPS, tetapi memperlambat pemulihan. Kondisi tala tidak memuat error besar, jadi perbedaan ini tidak terlihat saat menala. Kontroler lain mendapat gain yang hampir sama dari kedua titik awal.}
+\end{frame}
+
+\begin{frame}{Titik pecah: batas sudut jauh lebih ketat daripada batas sisi}
+\centering
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{data/banding_pecah}\par}
+\src{Paket hilang: berkelompok. Isi: gangguan terkecil yang membuat batas dilanggar $\ge$ 0,5 s. ``sejak awal'': sudah melanggar pada ESP-NOW normal; P (tesis) \specNomPt\% waktunya dalam batas, PID \specNomPID\%. ``bertahan'': tidak pecah sampai gangguan terbesar yang diuji. Batas jarak 50 cm tidak pernah dilanggar selama 0,5 s pada kondisi tanpa error GPS.}
+\end{frame}
+
+\begin{frame}{Bila drone merespons lebih lambat, gain besar berosilasi}
+\centering
+\begin{tikzpicture}\begin{groupplot}[group style={group size=2 by 1,horizontal sep=14mm},width=7.0cm,height=3.6cm,ymin=0,xmin=-0.015,xmax=0.61,xlabel={waktu tunda respons drone (s)}]
+  \nextgroupplot[title={RMSE, lintasan lurus (cm)},ymax=40]
+  \fill[accent!10](axis cs:0.22,0)rectangle(axis cs:0.59,40);
+  \foreach \c/\s in {Ptesis/sPtesis,P/sP,PV/sPV,PID/sPID,LQR/sLQR,APF/sAPF,SMC/sSMC}{\edef\tmp{\noexpand\addplot[\s] table[x=x,y=\c,col sep=comma]{data/tunda_rmse.csv};}\tmp}
+  \nextgroupplot[title={Waktu dalam batas (\%)},ymax=105]
+  \fill[accent!10](axis cs:0.22,0)rectangle(axis cs:0.59,105);
+  \foreach \c/\s in {Ptesis/sPtesis,P/sP,PV/sPV,PID/sPID,LQR/sLQR,APF/sAPF,SMC/sSMC}{\edef\tmp{\noexpand\addplot[\s] table[x=x,y=\c,col sep=comma]{data/tunda_in_spec.csv};}\tmp}
+\end{groupplot}\end{tikzpicture}
+
+\vspace{0.5mm}
+\banding{tunda}
+\src{Daerah biru: 0,22--0,59 s, yang diukur di tesis. Tabel: waktu tunda \tundaDetik{} s, gain tidak ditala ulang, \nSeeds{} ulangan. Tebal: terbaik. Error akhir besar berarti masih berosilasi.}
+\end{frame}
+
+\begin{frame}{Setelah ditala ulang, pemakai kecepatan leader tetap terdepan}
+\banding{tala_ulang}
+\vspace{0.5mm}
+{\centering\scriptsize\input{data/tabel_gain_baru}\par}
+\src{Waktu tunda drone \tundaDetik{} s (rata-rata tabel tesis), lintasan lurus, ESP-NOW normal. Tebal: terbaik. P (tesis) tidak ditala.}
+\end{frame}

@@ -1,0 +1,2 @@
+Salinan tanpa perubahan dari https://github.com/izmaherdian/multi-agent-sim
+commit 6c6f2c67cb070e730d16e6a054bb1421e1338313. Dipakai sebagai acuan tes, jangan diedit.

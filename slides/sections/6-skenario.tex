@@ -1,0 +1,69 @@
+\section{Skenario dan ukuran kinerja}
+\begin{frame}{Tiga lintasan leader, kecepatan 0,3 m/s}
+\centering
+\begin{tikzpicture}[scale=0.52]
+  \begin{scope}
+    \draw[->,line width=1pt](0,0)--(8,0); \fill[ink](0,0)circle(3pt); \draw[dim](0,-0.7)--(8,-0.7)node[lab,midway,below]{8 m};
+    \node[lab]at(4,4.9){\key{Lurus}};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[line width=1pt,->](0,4)--(4,4)--(4,0)--(0,0)--(0,3.75); \fill[ink](0,4)circle(3pt); \draw[dim](4.6,0)--(4.6,4)node[lab,midway,right]{4 m};
+    \node[lab]at(2,4.9){\key{Persegi}};
+  \end{scope}
+  \begin{scope}[xshift=18.5cm]
+    \draw[line width=1pt,->](0,0)--(4,0); \fill[ink](0,0)circle(3pt); \draw[bad,line width=2pt](4.12,-0.45)--(4.12,0.45); \draw[dim](0,-0.7)--(4,-0.7)node[lab,midway,below]{4 m};
+    \node[lab]at(2,4.9){\key{Berhenti mendadak}};
+  \end{scope}
+\end{tikzpicture}
+\vspace{4mm}
+
+{\small\begin{tabular}{@{}llll@{}}
+\toprule
+ & Lurus & Persegi & Berhenti mendadak\\
+\midrule
+Panjang & 8 m & $4\times\SI{4}{m}$ & 4 m\\
+Yang diuji & error saat melaju tetap & perubahan arah & follower mendekati leader\\
+Saat komunikasi putus & di tengah lintasan & tidak diuji & 0,5 s sebelum berhenti\\
+Sebelum dinilai & 6 s melayang & 6 s melayang & 6 s melayang\\
+Sumber ukuran & tesis \cite{argiliana2025} & asumsi & asumsi\\
+\bottomrule
+\end{tabular}\par}
+\end{frame}
+
+\begin{frame}{Batas formasi dan ukuran yang selalu dilaporkan}
+\begin{columns}[c,onlytextwidth]
+\column{0.38\textwidth}\centering
+\begin{tikzpicture}[scale=2.5]
+  \coordinate(L)at(0,0);\coordinate(A)at(-0.866,0.5);\coordinate(B)at(-0.866,-0.5);\coordinate(C)at(-1.32,0.42);
+  \draw[muted,dashed](L)--(A)--(B)--cycle; \draw[cP,line width=1.1pt](L)--(C)--(B)--cycle;
+  \draw[->,bad,line width=1pt,shorten >=2mm,shorten <=1mm](A)--(C)node[lab,midway,above=0.5mm,text=ink]{error};
+  \pic[draw=ink,angle radius=8mm,"\scriptsize$\alpha$",angle eccentricity=1.35]{angle=C--L--B};
+  \node[drone,fill=ink,minimum size=4mm]at(L){};\node[drone,fill=cP,minimum size=4mm]at(C){};\node[drone,fill=cP,minimum size=4mm]at(B){}; \node[circle,draw=muted,dashed,minimum size=4mm,inner sep=0]at(A){};
+  \node[lab,left]at(-1.1,-0.06){sisi};
+\end{tikzpicture}
+\column{0.6\textwidth}\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Batas formasi & Nilai & Sumber\\
+\midrule
+Panjang sisi & \SI{1}{m} $\pm$ \SI{50}{cm} & tesis\\
+Sudut segitiga dan arah & \ang{60}, \ang{30} $\pm$ \ang{10} & tesis\\
+Jarak antar-drone & $\ge$ \SI{50}{cm} & tesis\\
+Disebut ``pecah'' bila dilanggar & $\ge$ \SI{0.5}{s} & asumsi\\
+\bottomrule
+\end{tabular}
+
+\vspace{4mm}
+\begin{tabular}{@{}l>{\raggedright}p{37mm}l@{}}
+\toprule
+Ukuran di tiap hasil & Arti & Baik bila\\
+\midrule
+RMSE & error posisi rata-rata kedua follower & kecil\\
+Error terbesar & penyimpangan paling jauh & kecil\\
+Waktu dalam batas & bagian waktu saat semua batas terpenuhi & besar\\
+Jarak terdekat & jarak terkecil antar-drone & $\ge$ 50 cm\\
+\bottomrule
+\end{tabular}
+\end{columns}
+\src{Semua dihitung dari posisi sebenarnya di simulasi, bukan dari GPS.}
+\end{frame}

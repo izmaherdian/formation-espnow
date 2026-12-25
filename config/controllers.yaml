@@ -1,0 +1,27 @@
+# Hanya bagian ini yang berbeda antar-pengujian.
+# P_tesis tidak ditala. Yang lain diisi oleh scripts/tune.py dengan prosedur yang sama.
+P_tesis:
+  kp: 0.85
+P:
+  kp: 2.824
+PV:
+  kp: 0.6203
+PID:
+  kp: 1.297
+  ki: 1.293
+  kd: 0.003074
+  derivative_filter: 0.1
+LQR:
+  model_T: 0.244
+  q_e: 0.2313
+  q_v: 0.6051
+  q_i: 0.002885
+APF:
+  k_att: 2.826
+  k_rep: 0.002807
+  influence_radius: 0.8065
+SMC:
+  model_T: 0.244
+  lam: 5.102
+  eta: 0.3257
+  phi: 0.524
