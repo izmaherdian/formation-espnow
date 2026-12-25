@@ -103,18 +103,10 @@ berbeda dari yang dipakai untuk menguji.
 
 <img src="docs/formasi.png" alt="Formasi segitiga sama sisi 1 meter" width="300">
 
-```mermaid
-flowchart LR
-    A[Lintasan] --> B[Drone leader]
-    B -->|posisi, 50 Hz| C[Kanal ESP-NOW<br/>latency, paket hilang, putus]
-    C -->|paket terakhir| D[Kontroler follower<br/>yang dibandingkan]
-    D -->|perintah kecepatan| E[Drone follower<br/>dinamika nonlinear 6-DoF]
-    E -->|posisi sendiri| D
-    W[Angin] --> B
-    W --> E
-    B --> F[Penilaian]
-    E --> F
-```
+Leader mengirim posisinya lewat ESP-NOW. Follower menghitung perintah kecepatan dari paket terakhir yang ia terima.
+Hanya kotak biru yang diganti-ganti antar pengujian:
+
+![Diagram alur: leader, kanal ESP-NOW, kontroler follower, drone follower, dan metrik](docs/arsitektur.png)
 
 - Leader melaju 0,3 m/s di lintasan lurus 8 m, persegi 4 m, atau berhenti mendadak.
 - Formasi berada dalam batas bila sisi 1 m ± 50 cm, sudut ± 10°, dan jarak antar-drone minimal 50 cm.
