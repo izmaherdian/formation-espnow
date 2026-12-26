@@ -1,21 +1,4 @@
 \section*{Lampiran}
-\begin{frame}{Lampiran: apa saja yang diverifikasi}
-\centering\footnotesize
-\begin{tabular}{@{}>{\raggedright}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.74\textwidth}@{}}
-\toprule
-Bagian & Pemeriksaan \\
-\midrule
-Dinamika & Sama dengan kode asli \cite{herdian2026} sampai $10^{-8}$ (posisi, sikap, kecepatan), dengan dan tanpa angin; langkah 5 ms dan 2,5 ms memberi lintasan yang sama ($<\SI{5}{mm}$) \\
-Kanal & Rata-rata dan sebaran latency, bagian paket hilang, serta panjang kelompok sesuai setelan; paket yang tersusul dibuang \\
-Kontroler & Gain LQR paling murah di antara gain di sekitarnya; APF tanpa tolakan sama dengan P; SMC memenuhi rumus luncurnya; integral berhenti saat perintah jenuh \\
-Fisika & Ketertinggalan P sesuai teori $v/k_p$; latency menambah $v\,\tau$ \\
-Penalaan & Konvergen ($<1\%$ di dua putaran terakhir) dan serupa dari dua titik awal \\
-Pengujian & Ulangan yang sama memberi hasil yang sama; tidak ada nilai rusak \\
-Slide & Semua angka hasil dibuat otomatis dari berkas hasil simulasi \\
-\bottomrule
-\end{tabular}
-\end{frame}
-
 \begin{frame}{Lampiran: parameter simulasi}
 \centering\scriptsize
 \begin{tabular}{@{}lll@{\hspace{8mm}}lll@{}}

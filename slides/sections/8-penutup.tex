@@ -165,19 +165,3 @@ Apa yang tidak bisa diatasi kontroler? & \key{Komunikasi putus lama dan error GP
 \end{tabular}
 \src{Studi simulasi, belum divalidasi dengan data terbang. Angin konstan: 8 m/s. Gabungan: latency 100 ms, paket hilang 30\%, dan gust. Angka lengkap semua kontroler ada di lampiran.}
 \end{frame}
-
-\begin{frame}{Langkah berikutnya}
-\centering\small\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}>{\raggedright}p{0.36\textwidth}>{\raggedright}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
-\toprule
-Langkah & Untuk apa & Yang dibutuhkan\\
-\midrule
-Cocokkan skenario dan daftar kontroler & balasan reviewer & komentar asli reviewer\\\addlinespace
-Pilih 3--4 grafik utama & balasan reviewer & kesepakatan isi paper\\\addlinespace
-Cocokkan respons drone, latency, dan paket hilang & model mendekati drone asli & log ArduPilot dan ESP32\\\addlinespace
-Ganti massa dan waktu tunda, lalu tala ulang & gain yang aman & data drone tesis\\\addlinespace
-Tala ulang dengan error besar ikut diuji & SMC yang cepat pulih & kondisi tala baru untuk semua kontroler\\\addlinespace
-Terbang singkat: P dengan dan tanpa $\vL$ & bukti di drone asli & satu suku baru di kode ESP32\\
-\bottomrule
-\end{tabular}
-\end{frame}
